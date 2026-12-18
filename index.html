@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#ff7cc0">
+<title>Avery, You Can Do It! | P.1 First Term Maths</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: "Fredoka"; src: url("fonts/fredoka.woff") format("woff"); font-weight: 300 700; font-display: swap; }
+:root { --pink:#ff5fa2; --pink2:#ffd1e6; --purple:#8a5cff; --purple2:#efe6ff; --sun:#ffd23f; --sun2:#fff4c2; --mint:#21c08b; --mint2:#d9fbe9; --red:#ff6b6b; --red2:#ffe3e3; --ink:#3b2463; --muted:#7a6a96; --card:#fff; --gold:#f5d76e; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Fredoka","Nunito","Noto Sans TC","PingFang HK","Heiti TC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff0f8 0%,#f1e8ff 55%,#fff7d6 100%);background-attachment:fixed;-webkit-user-select:none;user-select:none;overflow-x:hidden}
+button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.hidden{display:none!important}
+.zh{font-size:.82em;opacity:.85;font-weight:600}
+#coverView{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;background:radial-gradient(circle at 20% 15%,#fff5b8 0 12%,transparent 30%),radial-gradient(circle at 85% 80%,#ffc2e2 0 14%,transparent 34%),linear-gradient(165deg,#ff7cc0 0%,#a879ff 52%,#ffcf4a 100%)}
+.cover-card{background:rgba(255,255,255,.92);border-radius:32px;padding:22px 26px;max-width:520px;box-shadow:0 16px 40px rgba(59,36,99,.22)}
+.cover-card img{width:min(420px,92%);height:auto;display:block;margin:0 auto 8px;border-radius:24px}
+.cover-card h1{margin:0;font-size:34px;color:#3b2463}
+.cover-card p{margin:8px 0 0;font-weight:600;color:#7a6a96;font-size:18px}
+.cover-card .go{margin-top:16px;border:0;border-radius:999px;padding:14px 28px;font-size:22px;font-weight:700;background:linear-gradient(120deg,#ff7cc0,#a879ff);color:#fff;box-shadow:0 6px 0 #7a35c8}
+.preview-banner{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:80;background:#3b2463;color:#fff;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;opacity:.9}
+#app{max-width:860px;margin:0 auto;padding:16px 16px 40px}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.topbar .back{border:0;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 4px 0 #eadfff}
+.hud{display:flex;align-items:center;gap:10px;flex:1;justify-content:flex-end;flex-wrap:wrap}
+.hud .chip{background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;box-shadow:0 3px 0 #eadfff;font-size:15px}
+#progress{flex:1;min-width:100px;height:12px;background:#eadfff;border-radius:999px;overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple));transition:width .35s ease}
+.batch-hero{display:flex;align-items:center;gap:14px;margin:8px 0 16px}
+.batch-hero img{width:160px;border-radius:24px}
+.batch-hero h2{margin:0;font-size:30px}
+.batch-hero p{margin:4px 0 0;color:var(--muted);font-weight:600}
+.mod{margin:0 0 18px}
+.mod h3{margin:0 0 10px;font-size:18px;color:var(--purple)}
+.batch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.batch-btn{border:0;border-radius:24px;padding:16px;text-align:left;background:#fff;box-shadow:0 6px 0 #e5d8ff,0 12px 22px rgba(138,92,255,.1);display:flex;align-items:center;gap:12px;min-height:88px}
+.batch-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #e5d8ff}
+.batch-btn .bi{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--purple2);font-weight:700;font-size:18px;flex:none}
+.batch-btn b{display:block;font-size:17px;line-height:1.25}
+.batch-btn span.s{display:block;color:var(--muted);font-weight:600;font-size:14px;margin-top:2px}
+.batch-btn.special{grid-column:1/-1;color:#fff}
+.batch-btn.all{background:linear-gradient(120deg,#ff7cc0,#a879ff);box-shadow:0 6px 0 #7a35c8}
+.batch-btn.mock{background:linear-gradient(120deg,#21c08b,#8a5cff);box-shadow:0 6px 0 #1a8a64;margin-top:4px}
+.batch-btn.special .bi{background:rgba(255,255,255,.25)}
+.batch-btn.special span.s{color:#fff;opacity:.92}
+.note-box{background:#fff7d1;border-radius:18px;padding:12px 14px;font-size:14px;font-weight:600;color:#7a5a20;margin:10px 0 16px}
+.quiz-layout{display:grid;gap:12px}
+.stage{display:flex;align-items:flex-end;gap:8px;min-height:130px}
+.stage img{width:200px;flex:none;filter:drop-shadow(0 8px 16px rgba(59,36,99,.2))}
+.bubble{position:relative;background:#fff;border-radius:22px;padding:12px 16px;font-size:18px;font-weight:700;box-shadow:0 5px 0 #f0dcff;margin-bottom:36px;max-width:560px}
+.bubble::before{content:"";position:absolute;left:-10px;bottom:14px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.bubble.good{background:var(--mint2)}.bubble.good::before{border-right-color:var(--mint2)}
+.bubble.soft{background:#fff1f6}.bubble.soft::before{border-right-color:#fff1f6}
+.level-pill{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(120deg,#ffd24a,#ff7cc0);color:#3b2463;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;margin-bottom:6px}
+#card{background:var(--card);border-radius:28px;padding:18px 18px 20px;box-shadow:0 10px 0 #eadfff,0 20px 36px rgba(138,92,255,.12)}
+#card.is-right{outline:4px solid #21c08b}
+#card.is-wrong{outline:4px solid #ff8a8a}
+#card.shake{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.card-head{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--purple2);color:var(--purple);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.chip.warn{background:#fff1c2;color:#8a6a00}
+.prompt{font-size:20px;font-weight:700;line-height:1.45;margin:0 0 12px;white-space:pre-wrap}
+.pic-wrap{background:#faf7ff;border-radius:18px;padding:10px;margin:0 0 12px;overflow:auto}
+.pic-wrap svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.parent-mark-box{background:#fff4c2;border:2px solid #f5d76e;border-radius:16px;padding:12px 14px;margin:8px 0;font-weight:700;color:#3b2463;text-align:left}.fig-svg{width:100%;height:auto;display:block}.pic-caption{font-size:13px;color:var(--muted);font-weight:600;margin-top:6px;text-align:center}
+.blanks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.blank{min-width:64px;min-height:48px;border:0;border-radius:14px;background:#f4ecff;font-size:22px;font-weight:700;padding:8px 12px;box-shadow:inset 0 0 0 3px transparent}
+.blank.active{box-shadow:inset 0 0 0 3px var(--purple);background:#fff}
+.blank.ok{background:var(--mint2)}.blank.bad{background:var(--red2)}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.choices[data-group]{display:flex;align-items:center;gap:10px}
+.choices[data-group]>span{flex:0 0 44px}
+.choices[data-group]>.choice{flex:1 1 0;min-width:0}
+.choice{border:0;border-radius:16px;padding:14px;background:#f4ecff;font-size:18px;font-weight:700}
+.choice.picked{outline:3px solid var(--purple);background:#fff}
+.choice.ok{background:var(--mint2)}.choice.bad{background:var(--red2)}
+.text-in{width:100%;border:0;border-radius:16px;padding:14px;font-size:20px;font-weight:700;background:#f4ecff;font-family:inherit}
+.numpad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.numpad button{border:0;border-radius:14px;padding:14px;font-size:22px;font-weight:700;background:#fff;box-shadow:0 4px 0 #eadfff}
+.numpad button.wide{grid-column:span 2}
+.parent-box{background:#fff7d1;border-radius:16px;padding:12px;margin:8px 0}
+.parent-box p{margin:0 0 8px;font-weight:600;font-size:15px}
+.parent-actions{display:flex;gap:8px;flex-wrap:wrap}
+.parent-actions button{border:0;border-radius:14px;padding:12px 16px;font-weight:700;font-size:16px}
+.btn-ok{background:var(--mint2);color:#0d7a55}.btn-bad{background:var(--red2);color:#c0392b}
+#submitRow,#judgeBox{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.primary{border:0;border-radius:999px;padding:12px 20px;font-size:18px;font-weight:700;background:linear-gradient(120deg,#ff7cc0,#a879ff);color:#fff;box-shadow:0 5px 0 #7a35c8}
+.secondary{border:0;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:700;background:#fff;box-shadow:0 4px 0 #eadfff}
+.verdict{font-size:22px;font-weight:700;margin:8px 0}.verdict.ok{color:#0d7a55}.verdict.bad{color:#c0392b}
+.answer-line{margin-top:10px;font-size:16px;font-weight:600;background:#f4ecff;border-radius:12px;padding:10px}
+#levelFlash{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(59,36,99,.55);padding:20px}
+#levelFlash .panel{background:#fff;border-radius:28px;padding:20px;text-align:center;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#levelFlash img{width:200px;margin:0 auto 8px;display:block}
+#levelFlash h3{margin:0;font-size:28px}#levelFlash p{margin:8px 0 0;font-weight:600;color:var(--muted)}
+.results-head{text-align:center}
+.results-head img{width:160px}
+.score-line{font-size:56px;font-weight:700;color:var(--pink)}
+.score-line small{font-size:28px;color:var(--purple)}
+#cheerBubble{font-size:22px;font-weight:700;margin:8px auto;max-width:560px;background:var(--sun2);border-radius:18px;padding:12px}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.pill{background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;box-shadow:0 3px 0 #eadfff;font-size:15px}
+#resultsList{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.result-row{background:#fff;border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px;box-shadow:0 3px 0 #eadfff;text-align:left;border:0;width:100%}
+.result-row .badge{margin-left:auto;border-radius:999px;padding:4px 10px}
+.result-row .badge.ok{background:var(--mint2);color:#0d7a55}.result-row .badge.bad{background:var(--red2);color:#c0392b}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3b2463;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;z-index:90;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (max-width:640px){.batch-grid{grid-template-columns:1fr}.batch-hero h2{font-size:24px}.prompt{font-size:18px}.stage img{width:150px}}
+</style>
+</head>
+<body>
+<div id="coverView">
+  <div class="cover-card">
+    <img id="coverArt" src="family-cover.png" alt="Rumi">
+    <h1>Avery, You Can Do It!</h1>
+    <p>P.1 第一學期數學 · KPop Demon Hunters 升 Level<br><span class="zh">以 Rumi 為主 · 分課 / 全部 / 模擬考試</span></p>
+    <button class="go" id="startBtn" type="button">開始 Start ★</button>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <div id="batchView">
+    <div class="batch-hero">
+      <img src="chars/rumi-hide.png" alt="">
+      <div>
+        <h2>揀練習 Pick a set</h2>
+        <p>299 條不重複題 · 跟工作紙</p>
+      </div>
+    </div>
+    <div class="note-box">
+      缺：Worksheet 8.1 Q1–Q4（掃描冇）· 16 條 UNCLEAR 用家長評分<br>
+      「模擬考試」每次抽樣，但 27 種題型都會有。
+    </div>
+    <div id="lessonMount"></div>
+  </div>
+
+  <div id="quizView" class="hidden">
+    <div class="topbar">
+      <button class="back" type="button" id="quizHomeBtn">← 主頁</button>
+      <div id="progress"><div id="progressFill"></div></div>
+      <div class="hud">
+        <span class="chip" id="counter">0/0</span>
+        <span class="chip" id="starCount">★ 0</span>
+        <span class="chip" id="levelChip">Lv1</span>
+      </div>
+    </div>
+    <div class="quiz-layout">
+      <div class="stage">
+        <img id="mascot" src="chars/rumi-hide.png" alt="Rumi">
+        <div>
+          <div class="level-pill" id="levelPill">Level 1 · Idol</div>
+          <div class="bubble" id="coach">加油 Avery！一題一題嚟 ♥</div>
+        </div>
+      </div>
+      <div id="card"></div>
+      <div id="submitRow">
+        <button class="primary" type="button" id="submitBtn">提交 Check ✓</button>
+      </div>
+      <div id="judgeBox" class="hidden">
+        <div class="verdict" id="verdict"></div>
+        <button class="secondary hidden" type="button" id="ovRightBtn">家長：其實啱 Parent: mark right</button>
+        <button class="secondary hidden" type="button" id="ovWrongBtn">家長：其實錯 Parent: mark wrong</button>
+        <button class="primary" type="button" id="nextBtn">下一題 Next ➜</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultsView" class="hidden">
+    <div class="results-head">
+      <img id="resultsArt" src="chars/rumi-victory.png" alt="">
+      <div class="score-line" id="scoreLine">0 <small>/ 0</small></div>
+      <div id="cheerBubble">Great job, Avery!</div>
+      <div class="pills" id="resultPills"></div>
+      <div style="margin:14px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="primary" type="button" id="againBtn">再玩一次 Again</button>
+        <button class="secondary" type="button" id="homeBtn">返主頁 Home</button>
+      </div>
+    </div>
+    <div id="resultsList"></div>
+  </div>
+</div>
+
+<div id="levelFlash" class="hidden">
+  <div class="panel">
+    <img id="flashArt" src="chars/rumi-hunt.png" alt="">
+    <h3 id="flashTitle">Level Up!</h3>
+    <p id="flashBody">Story continues…</p>
+    <button class="primary" type="button" id="flashOk" style="margin-top:12px">繼續 Continue</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="js/questions.js"></script>
+<script src="js/figures.js"></script>
+<script>
+(function(){
+"use strict";
+var DATA = window.AVERY_ALL;
+var ITEMS = DATA.items;
+var META = DATA.meta;
+var byId = {};
+ITEMS.forEach(function(it){ byId[it.id]=it; });
+
+var STAGES = [
+  { key:"hide",    lv:1, en:"Idol (hiding)", zh:"偶像·隱藏印記", src:"chars/rumi-hide.png",
+    plot:"Huntrix 舞台生活；Rumi 隱藏半惡魔印記，想用 Golden 令 Honmoon 變金。",
+    coach:["加油 Avery！","一題一題嚟 ♥","You can do it!"] },
+  { key:"hunt",    lv:2, en:"Hunter", zh:"獵人出擊", src:"chars/rumi-hunt.png",
+    plot:"Huntrix 對抗惡魔／Saja Boys；Mira、Zoey 一齊。",
+    coach:["Hunt the next one!","Mira & Zoey 幫緊你！","Yeah! Keep going!"] },
+  { key:"golden",  lv:3, en:"Golden", zh:"Golden 舞台", src:"chars/rumi-golden.png",
+    plot:"衝刺 Golden；準備表演，聲音有壓力但未放棄。",
+    coach:["Shine, Avery!","Golden vibes ★","Great job!"] },
+  { key:"crisis",  lv:4, en:"Crisis", zh:"印記曝光", src:"chars/rumi-crisis.png",
+    plot:"Idol Awards：印記被揭；同隊友關係受創——仲有路行。",
+    coach:["深呼吸，再試！","It's OK to struggle.","你做得好勇敢"] },
+  { key:"accept",  lv:5, en:"Accept", zh:"接納自己", src:"chars/rumi-accept.png",
+    plot:"Rumi 即興歌講出羞恥與接納；同 Mira、Zoey 再合體。",
+    coach:["Be yourself!","Amazing, Avery!","You're a star!"] },
+  { key:"victory", lv:6, en:"Victory", zh:"彩虹 Honmoon", src:"chars/rumi-victory.png",
+    plot:"打敗 Gwi-Ma；新彩虹 Honmoon；慶祝、見fans。",
+    coach:["Super star!","Victory!","Avery, You're amazing!"] }
+];
+
+var MOCK_SIZE = 36; /* 27 types + 9 extras */
+var deck=[], currentIndex=0, results=[], stars=0, streak=0, correctCount=0, phase="answering";
+var lastSpec=null, modeTag="lesson", evoStage=0, cur=null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t;} return a; }
+function showToast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 1600); }
+
+/* ---------- audio (light) ---------- */
+var musicOn=false, musicEl=null;
+function playSfx(name){ try{ var a=new Audio("sfx/"+name+".mp3"); a.volume=0.85; a.play().catch(function(){}); }catch(e){} }
+function startMusic(){ if(musicEl) return; try{ musicEl=new Audio("music/happy-loop.mp3"); musicEl.loop=true; musicEl.volume=0.25; musicEl.play().catch(function(){}); musicOn=true; }catch(e){} }
+
+/* ---------- levels ---------- */
+function thresholdsFor(N, isStory){
+  /* Story modes (全部 / 模擬考試): spread 6 stages across the run.
+     全部 N=299 → every 50 correct (0,50,100,150,200,250+)
+     模擬考試 N≈36 → every 6 correct */
+  if(isStory){
+    if(N >= 100) return [0,50,100,150,200,250];
+    var step = Math.max(1, Math.floor(N/6));
+    return [0, step, step*2, step*3, step*4, step*5];
+  }
+  /* Single lesson: 3-rung ladder on early/mid/late story looks */
+  var t1=Math.ceil(N/3), t2=Math.ceil(2*N/3);
+  return [0, t1, t2];
+}
+function stageIndexFromCorrect(count, N, isStory){
+  var th = thresholdsFor(N, isStory);
+  var idx=0;
+  for(var i=0;i<th.length;i++){ if(count>=th[i]) idx=i; }
+  if(isStory){
+    if(idx>5) idx=5;
+    return idx;
+  }
+  /* map 0,1,2 → stages 0,2,5 (hide / golden / victory) */
+  return [0,2,5][Math.min(idx,2)];
+}
+function applyStage(opts){
+  opts=opts||{};
+  var isStory = (modeTag==="all"||modeTag==="mock");
+  var next = stageIndexFromCorrect(correctCount, deck.length||1, isStory);
+  var prev = evoStage;
+  evoStage = next;
+  var st = STAGES[evoStage];
+  $("mascot").src = st.src;
+  $("levelChip").textContent = "Lv"+st.lv;
+  $("levelPill").textContent = "Level "+st.lv+" · "+st.en+" · "+st.zh;
+  if(opts.animate && next>prev){
+    showLevelFlash(st);
+    playSfx("fanfare");
+  }
+}
+function showLevelFlash(st){
+  $("flashArt").src = st.src;
+  $("flashTitle").textContent = "Level "+st.lv+" · "+st.en;
+  $("flashBody").textContent = st.zh+" — "+st.plot;
+  $("levelFlash").classList.remove("hidden");
+}
+$("flashOk").onclick=function(){ $("levelFlash").classList.add("hidden"); };
+
+function coachLine(kind){
+  var st=STAGES[evoStage];
+  if(kind==="good"){
+    var g=["Yeah! 答啱咗 ✓","Great job!","Awesome!","You're amazing, Avery!"];
+    if(streak===3) return "Great job! 連對 3 題";
+    if(streak===5) return "Awesome! 連對 5 題";
+    if(streak>=8) return "Super star! 連對 "+streak+" 題";
+    return g[Math.floor(Math.random()*g.length)];
+  }
+  if(kind==="soft") return "Nice try ♥ 差少少，睇吓答案";
+  return st.coach[Math.floor(Math.random()*st.coach.length)];
+}
+
+/* ---------- pictures (SVG redraws) ---------- */
+function picSVG(item){
+  if (window.AVERY_RENDER_FIGURE) {
+    var out = window.AVERY_RENDER_FIGURE(item);
+    if (out) return out;
+  }
+  // No generic placeholder figure — parent mark instead
+  if (item && item.picture) {
+    return '<div class="parent-mark-box"><strong>家長評分</strong><span class="zh"> Parent check</span><br>圖未能可靠重繪，對住工作紙評分</div>';
+  }
+  return "";
+}
+
+/* ---------- home ---------- */
+function buildHome(){
+  var mount=$("lessonMount");
+  var html="";
+  html+='<div class="batch-grid" style="margin-bottom:16px">';
+  html+='<button class="batch-btn special all" type="button" data-spec="all"><span class="bi">全部</span><span><b>全部 All 299</b><span class="s">打亂 · 6 級 Rumi 劇情</span></span></button>';
+  html+='<button class="batch-btn special mock" type="button" data-spec="mock"><span class="bi">考</span><span><b>模擬考試 Mock · '+MOCK_SIZE+' 題</b><span class="s">27 種題型都有 · 每次抽樣唔同</span></span></button>';
+  html+='</div>';
+  var mods={};
+  META.lessons.forEach(function(L){
+    if(!mods[L.module]) mods[L.module]=[];
+    mods[L.module].push(L);
+  });
+  var order=[]; META.lessons.forEach(function(L){ if(order.indexOf(L.module)<0) order.push(L.module); });
+  order.forEach(function(mod){
+    html+='<div class="mod"><h3>'+esc(mod)+'</h3><div class="batch-grid">';
+    mods[mod].forEach(function(L){
+      var label=L.lesson.replace(/^Worksheet\s+/,"WS ").replace(/^TP(\d+).*/,"TP$1").replace(/^Timed Practice\s*(\d+).*/,"TP$1");
+      html+='<button class="batch-btn" type="button" data-spec="lesson:'+esc(L.id)+'"><span class="bi">'+(L.count)+'</span><span><b>'+esc(label)+'</b><span class="s">'+esc(L.lesson)+'</span></span></button>';
+    });
+    html+='</div></div>';
+  });
+  mount.innerHTML=html;
+  mount.querySelectorAll("button[data-spec]").forEach(function(btn){
+    btn.addEventListener("click", function(){ startRound(btn.getAttribute("data-spec")); });
+  });
+}
+
+function buildMockDeck(){
+  var byTg={};
+  ITEMS.forEach(function(it){ (byTg[it.typeGroup]=byTg[it.typeGroup]||[]).push(it); });
+  var groups=META.typeGroups.slice();
+  var picked=[], used={};
+  /* one from each type group */
+  groups.forEach(function(tg){
+    var pool=shuffle(byTg[tg]||[]);
+    for(var i=0;i<pool.length;i++){
+      if(!used[pool[i].id]){ picked.push(pool[i]); used[pool[i].id]=1; break; }
+    }
+  });
+  /* fill to MOCK_SIZE with extras from largest groups */
+  var extras=ITEMS.filter(function(it){ return !used[it.id] && !it.unclear; });
+  extras=shuffle(extras);
+  while(picked.length<MOCK_SIZE && extras.length){ var x=extras.pop(); picked.push(x); used[x.id]=1; }
+  return shuffle(picked);
+}
+
+function itemsForSpec(spec){
+  if(spec==="all"){ modeTag="all"; return ITEMS.slice(); }
+  if(spec==="mock"){ modeTag="mock"; return buildMockDeck(); }
+  if(spec.indexOf("lesson:")===0){
+    modeTag="lesson";
+    var id=spec.slice(7);
+    return ITEMS.filter(function(it){ return it.lessonId===id; });
+  }
+  return [];
+}
+
+function startRound(spec){
+  lastSpec=spec;
+  deck=shuffle(itemsForSpec(spec));
+  /* keep uniqueness */
+  var seen={}, uniq=[];
+  deck.forEach(function(it){ if(!seen[it.id]){ seen[it.id]=1; uniq.push(it);} });
+  deck=uniq;
+  currentIndex=0; results=[]; stars=0; streak=0; correctCount=0; evoStage=0;
+  showView("quizView");
+  applyStage({animate:false});
+  $("coach").textContent=coachLine("hi");
+  $("coach").className="bubble";
+  renderCard();
+  startMusic();
+}
+
+function showView(name){
+  ["batchView","quizView","resultsView"].forEach(function(v){ $(v).classList.toggle("hidden", v!==name); });
+  window.scrollTo(0,0);
+  updateHud();
+}
+function updateHud(){
+  var total=deck.length;
+  var quiz=!$("quizView").classList.contains("hidden");
+  $("counter").textContent = quiz && total ? (Math.min(currentIndex+1,total)+" / "+total) : "";
+  $("progressFill").style.width = total ? Math.round((results.length/total)*100)+"%" : "0%";
+  $("starCount").textContent = "★ "+stars;
+}
+
+/* ---------- render card ---------- */
+function renderCard(){
+  var item=deck[currentIndex];
+  if(!item){ showResults(); return; }
+  phase="answering";
+  cur={ vals:[], active:0, choice:null, choices:[], text:"", parent:null };
+  var card=$("card");
+  card.className="";
+  var h='<div class="card-head">';
+  h+='<span class="chip">'+esc(item.lesson)+'</span>';
+  h+='<span class="chip">Q'+esc(String(item.q))+'</span>';
+  h+='<span class="chip">'+esc(item.typeGroup)+'</span>';
+  if(item.unclear) h+='<span class="chip warn">UNCLEAR · 家長評分</span>';
+  if(item.check && item.check.mode==="parent") h+='<span class="chip warn">家長評分</span>';
+  h+='</div>';
+  if(item.promptHtml) h+='<p class="prompt">'+item.promptHtml+'</p>';
+  else h+='<p class="prompt">'+esc(item.prompt)+'</p>';
+  var pic=picSVG(item);
+  if(pic) h+='<div class="pic-wrap">'+pic+'</div>';
+
+  var mode=item.check.mode; if(window.AVERY_FIGURE_PARENT && window.AVERY_FIGURE_PARENT(item)) mode='parent';
+  if(mode==="parent"){
+    h+='<div class="parent-box"><p>'+esc(item.check.note||"請家長對住工作紙評分。")+'</p>';
+    /* answer hidden from child during answering */
+    h+='<div class="parent-actions"><button type="button" class="btn-ok" data-p="1">家長：啱 ✓</button><button type="button" class="btn-bad" data-p="0">家長：未啱</button></div></div>';
+  } else if(mode==="mc"){
+    if(item.check.choices && item.check.choices.length){
+      h+='<div class="choices">';
+      item.check.choices.forEach(function(lab){
+        var letter=String(lab).charAt(0);
+        h+='<button type="button" class="choice" data-c="'+letter+'">'+esc(String(lab))+'</button>';
+      });
+      h+='</div>';
+    } else {
+      var opts=["A","B","C","D"];
+      h+='<div class="choices">';
+      opts.forEach(function(o){ h+='<button type="button" class="choice" data-c="'+o+'">'+o+'</button>'; });
+      h+='</div>';
+    }
+  } else if(mode==="mc_multi"){
+    var labs=item.check.choices || ["A","B","C","D"];
+    h+='<p style="font-size:13px;font-weight:700;color:#7a6a96;margin:4px 0">可選多於一個 · More than one OK</p>';
+    h+='<div class="choices">';
+    labs.forEach(function(lab){
+      var letter=String(lab).charAt(0);
+      h+='<button type="button" class="choice multi" data-c="'+letter+'">'+esc(String(lab))+'</button>';
+    });
+    h+='</div>';
+  } else if(mode==="cross_sum"){
+    var labs2=item.check.labels || ["Top","Left","Centre","Right","Bottom"];
+    cur.vals=[];
+    h+='<div class="blanks" id="blankRow">';
+    for(var i=0;i<labs2.length;i++){
+      h+='<button type="button" class="blank'+(i===0?' active':'')+'" data-i="'+i+'"><small style="display:block;font-size:10px;color:#7a6a96">'+esc(labs2[i])+'</small><span class="bv"></span></button>';
+    }
+    h+='</div>';
+    h+='<div class="numpad" id="numpad">';
+    for(var d=1;d<=9;d++) h+='<button type="button" data-k="'+d+'">'+d+'</button>';
+    h+='<button type="button" data-k="0">0</button><button type="button" class="wide" data-k="del">⌫ Del</button>';
+    h+='</div>';
+  } else if(mode==="tf"){
+    h+='<div class="choices"><button type="button" class="choice" data-c="T">True 正確</button><button type="button" class="choice" data-c="F">False 錯誤</button></div>';
+  } else if(mode==="choice"){
+    var ch=item.check.choices;
+    if(!ch || !ch.length){
+      /* derive from accept + common pairs */
+      ch=item.check.accept.slice();
+      var a=item.check.accept[0]||"";
+      if(a==="left") ch=["left","right"];
+      else if(a==="right") ch=["left","right"];
+      else if(a==="odd") ch=["odd","even"];
+      else if(a==="even") ch=["odd","even"];
+      else if(a==="onwards") ch=["onwards","backwards"];
+      else if(a==="backwards") ch=["onwards","backwards"];
+      else if(a==="over") ch=["over","below","left","right"];
+      else if(a==="below") ch=["over","below","left","right"];
+    }
+    h+='<div class="choices">';
+    (ch||[]).forEach(function(o){ h+='<button type="button" class="choice" data-c="'+esc(o)+'">'+esc(o)+'</button>'; });
+    h+='</div>';
+  } else if(mode==="blanks" || mode==="blanks_choice"){
+    var n=item.check.accept.length;
+    if(mode==="blanks_choice" && !(item.check.choiceGroups && item.check.choiceGroups.length)) n=item.check.accept.length-1;
+    h+='<div class="blanks" id="blankRow">';
+    for(var i=0;i<n;i++) h+='<button type="button" class="blank'+(i===0?' active':'')+'" data-i="'+i+'"><span class="bv"></span></button>';
+    h+='</div>';
+    if(mode==="blanks_choice"){
+      if(item.check.choiceGroups && item.check.choiceGroups.length){
+        cur.groupChoices = [];
+        item.check.choiceGroups.forEach(function(g, gi){
+          h+='<div class="choices" style="margin-top:8px" data-group="'+gi+'">';
+          h+='<span style="font-size:13px;font-weight:700;color:#7a6a96;align-self:center">'+esc(g.label||"")+'</span>';
+          (g.options||[]).forEach(function(o){
+            h+='<button type="button" class="choice grp" data-g="'+gi+'" data-c="'+esc(o)+'">'+esc(o)+'</button>';
+          });
+          h+='</div>';
+        });
+      } else {
+        var last=item.check.accept[item.check.accept.length-1];
+        var pair=["onwards","backwards"];
+        if(last==="odd"||last==="even") pair=["odd","even"];
+        if(last==="left"||last==="right") pair=["left","right"];
+        h+='<div class="choices" style="margin-top:8px">';
+        pair.forEach(function(o){ h+='<button type="button" class="choice" data-c="'+o+'">'+o+'</button>'; });
+        h+='</div>';
+      }
+    }
+    if(!(mode==="blanks_choice" && item.check.choiceGroups && item.check.choiceGroups.length && n===0)){ /* audit4e-nonumpad */
+    h+='<div class="numpad" id="numpad">';
+    for(var d=1;d<=9;d++) h+='<button type="button" data-k="'+d+'">'+d+'</button>';
+    h+='<button type="button" data-k="0">0</button><button type="button" class="wide" data-k="del">⌫ Del</button>';
+    h+='</div>';
+    }
+  } else if(mode==="pic_pick"){
+    h+='<p style="font-size:13px;font-weight:700;color:#7a6a96;margin:4px 0">Tap the picture 撳圖</p>';
+  } else {
+    /* text */
+    h+='<input class="text-in" id="textIn" placeholder="輸入答案 Type answer" autocomplete="off" autocorrect="off">';
+    h+='<p style="font-size:12px;color:#7a6a96;font-weight:600;margin:6px 0 0">可用逗號分隔多個答案。家長可於提交後改分。</p>';
+  }
+  card.innerHTML=h;
+
+  card.querySelectorAll(".choice").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(phase!=="answering") return;
+      if(b.classList.contains("multi")){
+        b.classList.toggle("picked");
+        cur.choices = [...card.querySelectorAll(".choice.multi.picked")].map(function(x){ return x.getAttribute("data-c"); }).sort();
+        cur.choice = cur.choices.join("");
+      } else {
+        if(b.classList.contains("grp")){
+          var g=b.getAttribute("data-g");
+          card.querySelectorAll('.choice.grp[data-g="'+g+'"]').forEach(function(x){ x.classList.remove("picked"); });
+          b.classList.add("picked");
+          cur.groupChoices = cur.groupChoices || [];
+          cur.groupChoices[+g] = b.getAttribute("data-c");
+        } else {
+          card.querySelectorAll(".choice").forEach(function(x){ x.classList.remove("picked"); });
+          b.classList.add("picked");
+          cur.choice=b.getAttribute("data-c");
+        }
+      }
+      playSfx("tap");
+    });
+  });
+  card.querySelectorAll("[data-pick]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(phase!=="answering") return;
+      card.querySelectorAll("[data-pick]").forEach(function(x){ x.style.outline=""; x.classList.remove("picked"); });
+      b.classList.add("picked");
+      b.style.outline="3px solid #8a5cff";
+      cur.pick=b.getAttribute("data-pick");
+      playSfx("tap");
+    });
+  });
+  card.querySelectorAll(".blank").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(phase!=="answering") return;
+      card.querySelectorAll(".blank").forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      cur.active=+b.getAttribute("data-i");
+    });
+  });
+  var np=card.querySelector("#numpad");
+  if(np) np.querySelectorAll("button").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(phase!=="answering") return;
+      var k=b.getAttribute("data-k");
+      var blanks=card.querySelectorAll(".blank");
+      var i=cur.active||0;
+      cur.vals[i]=cur.vals[i]||"";
+      if(k==="del") cur.vals[i]=String(cur.vals[i]).slice(0,-1);
+      else cur.vals[i]=String(cur.vals[i])+k;
+      if(blanks[i]) blanks[i].querySelector(".bv").textContent=cur.vals[i];
+      playSfx("tap");
+    });
+  });
+  card.querySelectorAll("[data-p]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if(phase!=="answering") return;
+      cur.parent = b.getAttribute("data-p")==="1";
+      card.querySelectorAll("[data-p]").forEach(function(x){ x.style.outline=""; });
+      b.style.outline="3px solid #8a5cff";
+      playSfx("tap");
+    });
+  });
+  var ti=card.querySelector("#textIn");
+  if(ti) ti.addEventListener("input", function(){ cur.text=ti.value; });
+
+  $("submitRow").classList.remove("hidden");
+  $("judgeBox").classList.add("hidden");
+  updateHud();
+}
+
+function normalizeText(s){
+  return String(s||"").toLowerCase().replace(/\s+/g,"").replace(/,/g,"|").replace(/−/g,"-").replace(/×/g,"x");
+}
+
+function judge(item){
+  var mode=item.check.mode; if(window.AVERY_FIGURE_PARENT && window.AVERY_FIGURE_PARENT(item)) mode='parent';
+  if(mode==="parent"){
+    if(cur.parent===null) return {ok:false, incomplete:true};
+    return {ok:!!cur.parent, per:null};
+  }
+  if(mode==="mc" || mode==="tf" || mode==="choice"){
+    if(cur.choice==null) return {ok:false, incomplete:true};
+    var acc=item.check.accept.map(String);
+    return {ok: acc.indexOf(String(cur.choice))>=0, per:null};
+  }
+  if(mode==="mc_multi"){
+    var got=(cur.choices||[]).slice().map(String).sort().join(",");
+    if(!got) return {ok:false, incomplete:true};
+    var need=item.check.accept.map(String).slice().sort().join(",");
+    return {ok: got===need, per:null};
+  }
+  if(mode==="cross_sum"){
+    var labsN=(item.check.labels||["Top","Left","Centre","Right","Bottom"]).length;
+    for(var i=0;i<labsN;i++){ if(cur.vals[i]==null || cur.vals[i]==="") return {ok:false, incomplete:true}; }
+    var nums=cur.vals.slice(0,labsN).map(Number);
+    var needSet=(item.check.numbers||[]).slice().sort(function(a,b){return a-b;}).join(",");
+    var gotSet=nums.slice().sort(function(a,b){return a-b;}).join(",");
+    if(needSet && gotSet!==needSet) return {ok:false, per:null};
+    var top=nums[0], left=nums[1], centre=nums[2], right=nums[3], bottom=nums[4];
+    var sum=item.check.sum||0;
+    var okLine=(top+centre+bottom)===sum && (left+centre+right)===sum;
+    return {ok:okLine, per:null};
+  }
+  if(mode==="blanks"){
+    var need=item.check.accept;
+    for(var i=0;i<need.length;i++){ if(!cur.vals[i] && cur.vals[i]!==0) return {ok:false, incomplete:true}; }
+    var per=[]; var all=true;
+    for(i=0;i<need.length;i++){ var good=String(cur.vals[i])===String(need[i]); per.push(good); if(!good) all=false; }
+    return {ok:all, per:per};
+  }
+  if(mode==="pic_pick"){
+    if(!cur.pick) return {ok:false, incomplete:true};
+    return {ok: item.check.accept.map(String).indexOf(String(cur.pick))>=0, per:null};
+  }
+  if(mode==="blanks_choice" && item.check.choiceGroups && item.check.choiceGroups.length){
+    var numsG=item.check.accept;
+    for(i=0;i<numsG.length;i++){ if(!cur.vals[i] && cur.vals[i]!==0) return {ok:false, incomplete:true}; }
+    var groups=item.check.choiceGroups;
+    for(var gi=0; gi<groups.length; gi++){
+      if(!cur.groupChoices || cur.groupChoices[gi]==null) return {ok:false, incomplete:true};
+    }
+    var perG=[]; var allG=true;
+    for(i=0;i<numsG.length;i++){ var goodG=String(cur.vals[i])===String(numsG[i]); perG.push(goodG); if(!goodG) allG=false; }
+    for(gi=0; gi<groups.length; gi++){ if(String(cur.groupChoices[gi])!==String(groups[gi].answer)) allG=false; }
+    return {ok:allG, per:perG};
+  }
+  if(mode==="blanks_choice"){
+    var nums=item.check.accept.slice(0,-1);
+    var circ=item.check.accept[item.check.accept.length-1];
+    for(i=0;i<nums.length;i++){ if(!cur.vals[i] && cur.vals[i]!==0) return {ok:false, incomplete:true}; }
+    if(cur.choice==null) return {ok:false, incomplete:true};
+    per=[]; all=true;
+    for(i=0;i<nums.length;i++){ good=String(cur.vals[i])===String(nums[i]); per.push(good); if(!good) all=false; }
+    if(String(cur.choice)!==String(circ)) all=false;
+    return {ok:all, per:per};
+  }
+  /* text */
+  if(!cur.text || !String(cur.text).trim()) return {ok:false, incomplete:true};
+  var got=normalizeText(cur.text);
+  var ok=false;
+  (item.check.accept||[]).forEach(function(a){
+    if(got===normalizeText(a)) ok=true;
+    /* also allow comma vs pipe */
+    if(got===normalizeText(String(a).replace(/\|/g,","))) ok=true;
+  });
+  /* multi-number unordered? keep ordered for ordering questions */
+  return {ok:ok, per:null};
+}
+
+function submit(){
+  var item=deck[currentIndex];
+  var r=judge(item);
+  if(r.incomplete){
+    var card=$("card"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    showToast("填完或揀完先 Fill / pick first!");
+    return;
+  }
+  playSfx("tap");
+  results.push({item:item, correct:r.ok, given: answerGiven(item), rewarded:false});
+  phase="judged";
+  if(r.ok){ stars++; streak++; correctCount++; playSfx("correct"); }
+  else { streak=0; playSfx("boing"); }
+  results[results.length-1].rewarded=r.ok;
+  applyStage({animate:r.ok});
+  showJudged(item, r.ok, r.per);
+}
+function answerGiven(item){
+  if(item.check.mode==="parent") return cur.parent ? "parent:OK" : "parent:X";
+  if(item.check.mode==="mc"||item.check.mode==="tf"||item.check.mode==="choice") return String(cur.choice);
+  if(item.check.mode==="blanks") return (cur.vals||[]).join(", ");
+  if(item.check.mode==="blanks_choice") return (cur.vals||[]).join(", ")+" / "+cur.choice;
+  return String(cur.text||"");
+}
+function showJudged(item, ok, per){
+  var card=$("card");
+  card.classList.toggle("is-right", ok); card.classList.toggle("is-wrong", !ok);
+  card.querySelectorAll(".blank").forEach(function(b,i){
+    b.classList.remove("active","ok","bad");
+    var good=per?per[i]:ok; b.classList.add(good?"ok":"bad");
+  });
+  card.querySelectorAll(".choice").forEach(function(c){
+    c.classList.remove("ok","bad");
+    var v=c.getAttribute("data-c");
+    if((item.check.accept||[]).map(String).indexOf(v)>=0) c.classList.add("ok");
+    else if(v===String(cur.choice)) c.classList.add("bad");
+  });
+  var al=card.querySelector(".answer-line"); if(al) al.remove();
+  var div=document.createElement("div"); div.className="answer-line";
+  div.innerHTML="✓ 參考答案 / inventory： "+esc((item.answerRaw||"").slice(0,220));
+  card.appendChild(div);
+  $("verdict").className="verdict "+(ok?"ok":"bad");
+  $("verdict").textContent=ok?"Yeah! 答啱咗 ✓":"Nice try! 差少少 ♥";
+  $("coach").textContent=coachLine(ok?"good":"soft");
+  $("coach").className="bubble "+(ok?"good":"soft");
+  $("judgeBox").classList.remove("hidden");
+  $("submitRow").classList.add("hidden");
+  $("ovRightBtn").classList.toggle("hidden", ok);
+  $("ovWrongBtn").classList.toggle("hidden", !ok);
+  $("nextBtn").textContent = currentIndex>=deck.length-1 ? "睇分數 Finish 🏁" : "下一題 Next ➜";
+  updateHud();
+}
+
+function overrideMark(makeRight){
+  var row=results[results.length-1];
+  if(!row) return;
+  var prev=row.correct;
+  if(makeRight && !prev){ row.correct=true; if(!row.rewarded){ stars++; correctCount++; row.rewarded=true; } streak++; }
+  if(!makeRight && prev){ row.correct=false; if(row.rewarded){ stars=Math.max(0,stars-1); correctCount=Math.max(0,correctCount-1); row.rewarded=false; } streak=0; }
+  applyStage({animate:false});
+  showJudged(row.item, row.correct, null);
+}
+
+function nextQ(){
+  currentIndex++;
+  if(currentIndex>=deck.length) showResults();
+  else {
+    $("coach").textContent=coachLine("hi");
+    $("coach").className="bubble";
+    renderCard();
+  }
+}
+
+function showResults(){
+  showView("resultsView");
+  playSfx("complete");
+  var ok=results.filter(function(r){return r.correct;}).length;
+  $("scoreLine").innerHTML=ok+' <small>/ '+results.length+'</small>';
+  var st=STAGES[evoStage];
+  $("resultsArt").src=st.src;
+  var cheer = ok===results.length ? "Perfect!! Avery, You're amazing! ★" : (ok>=results.length*0.8?"Great Jobs! 好叻！":"Good effort ♥ 再玩可以更叻");
+  $("cheerBubble").textContent=cheer;
+  $("resultPills").innerHTML =
+    '<span class="pill">Mode: '+esc(modeTag)+'</span>'+
+    '<span class="pill">Level '+st.lv+' · '+esc(st.en)+'</span>'+
+    '<span class="pill">★ '+stars+'</span>';
+  var list=$("resultsList"); list.innerHTML="";
+  results.forEach(function(r,i){
+    var b=document.createElement("button"); b.type="button"; b.className="result-row";
+    b.innerHTML='<span class="num">'+(i+1)+'</span><span class="txt">'+esc(r.item.prompt.slice(0,80))+'</span><span class="badge '+(r.correct?"ok":"bad")+'">'+(r.correct?"✓":"✗")+'</span>';
+    list.appendChild(b);
+  });
+}
+
+/* ---------- wire ---------- */
+$("startBtn").onclick=function(){ $("coverView").classList.add("hidden"); $("app").classList.remove("hidden"); startMusic(); };
+$("quizHomeBtn").onclick=function(){ if(confirm("返主頁？進度會冇。")) showView("batchView"); };
+$("submitBtn").onclick=submit;
+$("nextBtn").onclick=nextQ;
+$("ovRightBtn").onclick=function(){ overrideMark(true); };
+$("ovWrongBtn").onclick=function(){ overrideMark(false); };
+$("homeBtn").onclick=function(){ showView("batchView"); };
+$("againBtn").onclick=function(){ if(lastSpec) startRound(lastSpec); };
+
+buildHome();
+/* expose for tests */
+
+function jumpToIndex(i){
+  if(!deck || !deck.length) return false;
+  currentIndex = Math.max(0, Math.min(deck.length-1, i|0));
+  phase = "answering";
+  // ensure play view visible
+  var cover=document.getElementById("coverView"); if(cover) cover.classList.add("hidden");
+  var home=document.getElementById("homeView"); if(home) home.classList.add("hidden");
+  var results=document.getElementById("resultsView"); if(results) results.classList.add("hidden");
+  var play=document.getElementById("playView"); if(play) play.classList.remove("hidden");
+  renderCard();
+  return true;
+}
+function showQuestionById(id){
+  if(!deck) return false;
+  var i = deck.findIndex(function(x){ return x.id===id; });
+  if(i<0) return false;
+  return jumpToIndex(i);
+}
+
+window.__AVERY_PREVIEW__ = {
+  STAGES:STAGES, MOCK_SIZE:MOCK_SIZE, META:META, ITEMS:ITEMS, byId:byId,
+  startRound:startRound, jumpToIndex:jumpToIndex, showQuestionById:showQuestionById, thresholdsFor:thresholdsFor, stageIndexFromCorrect:stageIndexFromCorrect,
+  buildMockDeck:buildMockDeck, getState:function(){ return {deck:deck, currentIndex:currentIndex, results:results, correctCount:correctCount, evoStage:evoStage, modeTag:modeTag, stars:stars}; },
+  submit:submit, nextQ:nextQ, forceCorrectCount:function(n){ correctCount=n; applyStage({animate:false}); }
+};
+})();
+</script>
+</body>
+</html>
