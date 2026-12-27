@@ -956,7 +956,10 @@ function renderCard(){
 }
 
 function normalizeText(s){
-  return String(s||"").toLowerCase().replace(/\s+/g,"").replace(/,/g,"|").replace(/−/g,"-").replace(/×/g,"x");
+  return String(s||"").toLowerCase().replace(/\s+/g,"").replace(/,/g,"|").replace(/;/g,"|").replace(/−/g,"-").replace(/×/g,"x").replace(/[‘’]/g,"'");
+}
+function letterSetKey(s){
+  return normalizeText(s).split("|").join("").split("").filter(function(ch){ return /[a-z0-9]/.test(ch); }).sort().join("");
 }
 
 function judge(item){
@@ -1030,7 +1033,11 @@ function judge(item){
     /* also allow comma vs pipe */
     if(got===normalizeText(String(a).replace(/\|/g,","))) ok=true;
   });
-  /* multi-number unordered? keep ordered for ordering questions */
+  if(!ok && item.check.note && String(item.check.note).indexOf("letter-set")>=0){
+    var src=(item.check.parts&&item.check.parts.length)?item.check.parts.join("|"):String((item.check.accept||[])[0]||"");
+    var want=letterSetKey(src);
+    if(want && letterSetKey(cur.text)===want) ok=true;
+  }
   return {ok:ok, per:null};
 }
 
