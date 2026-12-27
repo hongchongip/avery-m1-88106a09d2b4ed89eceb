@@ -370,7 +370,7 @@ window.AVERY_ALL = {
       "q": "1",
       "type": "number bond from cubes (shaded/unshaded)",
       "typeGroup": "number bonds",
-      "prompt": "Fill in the blanks.",
+      "prompt": "Fill in the number bond. Top: ___  Bottom-left: ___  (bottom-right is 6)",
       "format": "number bond, 3 circles (bottom-right printed 6)",
       "answerRaw": "top 15, bottom-left 9 (10+5=15 cubes; 9 white + 6 shaded)",
       "picture": "two ten-frames: top full 10 (9 white, 1 shaded), bottom 5 shaded",
@@ -387,12 +387,13 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "top15,bottom-left9"
+          "15",
+          "9"
         ],
         "parts": [],
-        "note": ""
+        "note": "top; bottom-left (bottom-right given 6)"
       },
       "pdf": "pdf1"
     },
@@ -441,7 +442,7 @@ window.AVERY_ALL = {
       "q": "3",
       "type": "number bond + fact family",
       "typeGroup": "number bonds",
-      "prompt": "Fill in the blanks.",
+      "prompt": "Number bond: 15 and 7, right blank ___. Then 7 + ___ = ___ and ___ − 7 = ___.",
       "format": "bond circle + 4 boxes: 7+□=□, □−7=□",
       "answerRaw": "bond 8; 7+8=15; 15−7=8",
       "picture": "bond",
@@ -458,12 +459,16 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "bond8;7+8=15;15-7=8"
+          "8",
+          "8",
+          "15",
+          "15",
+          "8"
         ],
         "parts": [],
-        "note": ""
+        "note": "bond right; 7+8=15; 15-7=8"
       },
       "pdf": "pdf1"
     },
@@ -476,7 +481,7 @@ window.AVERY_ALL = {
       "q": "4",
       "type": "number bond + fact family",
       "typeGroup": "number bonds",
-      "prompt": "Fill in the blanks.",
+      "prompt": "Number bond: 16 and 8, left blank ___. Then 8 + ___ = 16 and 16 − ___ = 8.",
       "format": "bond circle + boxes: 8+□=16, 16−□=8",
       "answerRaw": "bond 8; 8+8=16; 16−8=8",
       "picture": "bond",
@@ -493,12 +498,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "bond8;8+8=16;16-8=8"
+          "8",
+          "8",
+          "8"
         ],
         "parts": [],
-        "note": ""
+        "note": "bond left; 8+8=16; 16-8=8"
       },
       "pdf": "pdf1"
     },
@@ -546,7 +553,7 @@ window.AVERY_ALL = {
       "q": "6",
       "type": "read abacus; number in words; place value; number = tens + units",
       "typeGroup": "place value / read and form numbers",
-      "prompt": "6a: The number shown the abacus on the right below is ___. It is read as ___. (Write in words.) | 6b: In this number: '___' is in the tens place. It stands for ___. '___' is in the units place. It stands for ___. | 6c: ___ = ___ + 5",
+      "prompt": "6a: The number shown by the abacus is ___. It is read as ___ (choose the words). | 6b: ___ is in the tens place. It stands for ___. ___ is in the units place. It stands for ___. | 6c: ___ = ___ + 5",
       "format": "number + words; digits + values; equation",
       "answerRaw": "6a: 45; forty-five | 6b: 4, 40; 5, 5 | 6c: 45 = 40 + 5",
       "picture": "abacus T=4, U=5 | same abacus",
@@ -581,12 +588,30 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks_choice",
         "accept": [
-          "6a:45;forty-five|6b:4,40;5,5|6c:45=40+5"
+          "45",
+          "4",
+          "40",
+          "5",
+          "5",
+          "45",
+          "40"
+        ],
+        "choiceGroups": [
+          {
+            "label": "6a read as",
+            "options": [
+              "forty-five",
+              "fifty-four",
+              "forty",
+              "five"
+            ],
+            "answer": "forty-five"
+          }
         ],
         "parts": [],
-        "note": ""
+        "note": "6a number; words; 6b digits and values; 6c"
       },
       "pdf": "pdf1"
     },
@@ -599,7 +624,7 @@ window.AVERY_ALL = {
       "q": "7",
       "type": "read abacus; number in words; place value; number = tens + units",
       "typeGroup": "place value / read and form numbers",
-      "prompt": "7a: The number shown the abacus on the right below is ___. It is read as ___. (Write in words.) | 7b: In this number: '9' is in the ___ place. It stands for ___. '0' is in the ___ place. It stands for ___. | 7c: ___ = ___ + 0",
+      "prompt": "7a: The number shown by the abacus is ___. It is read as ___ (choose the words). | 7b: '9' is in the ___ place. It stands for ___. '0' is in the ___ place. It stands for ___. | 7c: ___ = ___ + 0",
       "format": "number + words; place name + value; equation",
       "answerRaw": "7a: 90; ninety | 7b: tens, 90; units, 0 | 7c: 90 = 90 + 0",
       "picture": "abacus T=9, U=0",
@@ -634,12 +659,44 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks_choice",
         "accept": [
-          "7a:90;ninety|7b:tens,90;units,0|7c:90=90+0"
+          "90",
+          "90",
+          "0",
+          "90",
+          "90"
+        ],
+        "choiceGroups": [
+          {
+            "label": "7a read as",
+            "options": [
+              "ninety",
+              "nineteen",
+              "nine",
+              "zero"
+            ],
+            "answer": "ninety"
+          },
+          {
+            "label": "7b '9' is in the ___ place",
+            "options": [
+              "tens",
+              "units"
+            ],
+            "answer": "tens"
+          },
+          {
+            "label": "7b '0' is in the ___ place",
+            "options": [
+              "tens",
+              "units"
+            ],
+            "answer": "units"
+          }
         ],
         "parts": [],
-        "note": ""
+        "note": "7a number; 7b values; 7c"
       },
       "pdf": "pdf1"
     },
@@ -678,20 +735,10 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
-        "accept": [
-          "7+15=22;38-28=10",
-          "7+15=22;38-10=28",
-          "15+7=22;38-28=10",
-          "15+7=22;38-10=28",
-          "10+28=38;22-7=15",
-          "10+28=38;22-15=7",
-          "28+10=38;22-7=15",
-          "28+10=38;22-15=7",
-          "7+15=22;28-38=10"
-        ],
+        "mode": "parent",
+        "accept": [],
         "parts": [],
-        "note": ""
+        "note": "請家長對住工作紙：用數字卡寫合理算式。"
       },
       "pdf": "pdf1"
     },
@@ -834,7 +881,7 @@ window.AVERY_ALL = {
       "q": "12",
       "type": "ordering",
       "typeGroup": "order or compare numbers",
-      "prompt": "Arrange the following numbers in descending order. 38 19 70 59",
+      "prompt": "Arrange in descending order: 38, 19, 70, 59. ___  ___  ___  ___",
       "format": "list",
       "answerRaw": "70, 59, 38, 19",
       "picture": "",
@@ -851,16 +898,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "70|59|38|19"
-        ],
-        "parts": [
           "70",
           "59",
           "38",
           "19"
         ],
+        "parts": [],
         "note": ""
       },
       "pdf": "pdf1"
@@ -874,7 +919,7 @@ window.AVERY_ALL = {
       "q": "13",
       "type": "ordering",
       "typeGroup": "order or compare numbers",
-      "prompt": "Arrange the following numbers in ascending order. 42 80 31 29",
+      "prompt": "Arrange in ascending order: 42, 80, 31, 29. ___  ___  ___  ___",
       "format": "list",
       "answerRaw": "29, 31, 42, 80",
       "picture": "",
@@ -891,16 +936,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "29|31|42|80"
-        ],
-        "parts": [
           "29",
           "31",
           "42",
           "80"
         ],
+        "parts": [],
         "note": ""
       },
       "pdf": "pdf1"
@@ -1242,7 +1285,7 @@ window.AVERY_ALL = {
       "q": "22",
       "type": "column addition chain",
       "typeGroup": "addition calculation",
-      "prompt": "Fill in the blanks. 3 + 23 = □; + 20 = □",
+      "prompt": "3 + 23 = ___ ; then + 20 = ___",
       "format": "2 boxes",
       "answerRaw": "26; 46",
       "picture": "",
@@ -1259,9 +1302,10 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "26; 46"
+          "26",
+          "46"
         ],
         "parts": [],
         "note": ""
@@ -1277,7 +1321,7 @@ window.AVERY_ALL = {
       "q": "23",
       "type": "column addition chain",
       "typeGroup": "addition calculation",
-      "prompt": "50 + 18 = □; + 0 = □",
+      "prompt": "50 + 18 = ___ ; then + 0 = ___",
       "format": "2 boxes",
       "answerRaw": "68; 68",
       "picture": "",
@@ -1294,9 +1338,10 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "68; 68"
+          "68",
+          "68"
         ],
         "parts": [],
         "note": ""
@@ -1312,7 +1357,7 @@ window.AVERY_ALL = {
       "q": "24",
       "type": "column subtraction",
       "typeGroup": "subtraction calculation",
-      "prompt": "18 − 9 = □",
+      "prompt": "18 − 9 = ___",
       "format": "box",
       "answerRaw": "9",
       "picture": "",
@@ -1329,7 +1374,7 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
           "9"
         ],
@@ -1347,7 +1392,7 @@ window.AVERY_ALL = {
       "q": "25",
       "type": "column subtraction",
       "typeGroup": "subtraction calculation",
-      "prompt": "10 − 10 = □",
+      "prompt": "10 − 10 = ___",
       "format": "box",
       "answerRaw": "0",
       "picture": "",
@@ -1364,7 +1409,7 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
           "0"
         ],
@@ -1922,7 +1967,11 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "ten o'clock"
+          "ten o'clock",
+          "ten o’clock",
+          "10",
+          "10:00",
+          "10 o'clock"
         ],
         "parts": [],
         "note": ""
@@ -1957,7 +2006,9 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "half past six"
+          "half past six",
+          "6:30",
+          "half past 6"
         ],
         "parts": [],
         "note": ""
@@ -1973,7 +2024,7 @@ window.AVERY_ALL = {
       "q": "5",
       "type": "clock hands position + time",
       "typeGroup": "read or draw a clock",
-      "prompt": "The hour hand points halfway between ___ and ___, and the minute hand points to ___. The time is ___.",
+      "prompt": "The hour hand points halfway between ___ and ___, and the minute hand points to ___. The time is ___ (choose the words).",
       "format": "numbers + words",
       "answerRaw": "8, 9; 6; half past eight",
       "picture": "clock 8:30",
@@ -1990,12 +2041,23 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks_choice",
         "accept": [
-          "8, 9; 6; half past eight",
-          "8,9;6;half past eight",
-          "8 9 6 half past eight",
-          "8, 9, 6, half past eight"
+          "8",
+          "9",
+          "6"
+        ],
+        "choiceGroups": [
+          {
+            "label": "The time is",
+            "options": [
+              "half past eight",
+              "eight o'clock",
+              "half past nine",
+              "half past seven"
+            ],
+            "answer": "half past eight"
+          }
         ],
         "parts": [],
         "note": ""
@@ -2031,7 +2093,11 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "ten o'clock"
+          "ten o'clock",
+          "ten o’clock",
+          "10",
+          "10:00",
+          "10 o'clock"
         ],
         "parts": [],
         "note": ""
@@ -2066,7 +2132,9 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "half past nine"
+          "half past nine",
+          "9:30",
+          "half past 9"
         ],
         "parts": [],
         "note": ""
@@ -2108,12 +2176,21 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks_choice",
         "accept": [
-          "2; eleven o'clock",
-          "2, eleven o'clock",
-          "2 eleven o'clock",
-          "2; 11 o'clock"
+          "2"
+        ],
+        "choiceGroups": [
+          {
+            "label": "8b Sky City ends at",
+            "options": [
+              "eleven o'clock",
+              "ten o'clock",
+              "nine o'clock",
+              "eight o'clock"
+            ],
+            "answer": "eleven o'clock"
+          }
         ],
         "parts": [],
         "note": ""
@@ -2164,7 +2241,7 @@ window.AVERY_ALL = {
       "q": "1",
       "type": "subtraction from picture",
       "typeGroup": "subtraction calculation",
-      "prompt": "Fill in the blanks. (apples, Take away) □ − □ = □ ; There are □ apples left.",
+      "prompt": "There are 11 apples. Take away 4. Expression: ___ − ___ = ___ . There are ___ apples left.",
       "format": "equation + number",
       "answerRaw": "11 − 4 = 7; 7",
       "picture": "11 apples, 4 boxed \"take away\"",
@@ -2181,12 +2258,15 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "11-4=7;7"
+          "11",
+          "4",
+          "7",
+          "7"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf2"
     },
@@ -2339,7 +2419,7 @@ window.AVERY_ALL = {
       "q": "6",
       "type": "subtraction word problem",
       "typeGroup": "word problem (comparison or subtraction)",
-      "prompt": "There are 16 animals. 9 are sheep. The rest are cows. How many cows are there?",
+      "prompt": "There are 16 animals. 9 are sheep. The rest are cows. How many cows? ___ − ___ = ___ . Answer: ___ cows.",
       "format": "working + sentence",
       "answerRaw": "16 − 9 = 7; 7 cows",
       "picture": "",
@@ -2356,9 +2436,12 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "16-9=7;7cows"
+          "16",
+          "9",
+          "7",
+          "7"
         ],
         "parts": [],
         "note": ""
@@ -2374,7 +2457,7 @@ window.AVERY_ALL = {
       "q": "7",
       "type": "two-step word problem (add then compare)",
       "typeGroup": "word problem (comparison or subtraction)",
-      "prompt": "There are 7 flowers, 8 ducks and 6 rabbits in a garden. How many more animals than flowers?",
+      "prompt": "There are 7 flowers, 8 ducks and 6 rabbits. How many more animals than flowers? Animals: ___ + ___ = ___ ; then ___ − ___ = ___",
       "format": "working + sentence",
       "answerRaw": "8 + 6 = 14; 14 − 7 = 7",
       "picture": "",
@@ -2391,9 +2474,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "8+6=14;14-7=7"
+          "8",
+          "6",
+          "14",
+          "14",
+          "7",
+          "7"
         ],
         "parts": [],
         "note": ""
@@ -2409,7 +2497,7 @@ window.AVERY_ALL = {
       "q": "1",
       "type": "sort letters by line type",
       "typeGroup": "sort by straight lines / curves",
-      "prompt": "Sort the following letters. Do not repeat the letters. 1) Formed by straight lines only: ___  2) Formed by curves only: ___  3) Formed by straight lines and curves: ___",
+      "prompt": "Sort the following letters. Do not repeat the letters. 1) Formed by straight lines only: ___",
       "format": "letters",
       "answerRaw": "T, E, A, H",
       "picture": "word TEACHERS",
@@ -2428,7 +2516,12 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "T|E|A|H"
+          "T|E|A|H",
+          "T,E,A,H",
+          "TEAH",
+          "T E A H",
+          "A|E|H|T",
+          "A,E,H,T"
         ],
         "parts": [
           "T",
@@ -2436,7 +2529,7 @@ window.AVERY_ALL = {
           "A",
           "H"
         ],
-        "note": ""
+        "note": " | letter-set"
       },
       "pdf": "pdf2"
     },
@@ -2449,7 +2542,7 @@ window.AVERY_ALL = {
       "q": "2",
       "type": "sort letters by line type",
       "typeGroup": "sort by straight lines / curves",
-      "prompt": "2. Formed by curves only",
+      "prompt": "Sort the following letters. Formed by curves only: ___",
       "format": "letters",
       "answerRaw": "C, S",
       "picture": "",
@@ -2468,13 +2561,18 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "C|S"
+          "C|S",
+          "C,S",
+          "CS",
+          "S|C",
+          "S,C",
+          "SC"
         ],
         "parts": [
           "C",
           "S"
         ],
-        "note": ""
+        "note": " | letter-set"
       },
       "pdf": "pdf2"
     },
@@ -2487,7 +2585,7 @@ window.AVERY_ALL = {
       "q": "3",
       "type": "sort letters by line type",
       "typeGroup": "sort by straight lines / curves",
-      "prompt": "3. Formed by straight lines and curves",
+      "prompt": "Sort the following letters. Formed by straight lines and curves: ___",
       "format": "letters",
       "answerRaw": "R",
       "picture": "",
@@ -3025,7 +3123,7 @@ window.AVERY_ALL = {
       "q": "10",
       "type": "addition word problem with working",
       "typeGroup": "word problem (addition)",
-      "prompt": "There are 11 passengers on the upper layer of the bus and 24 passengers at the bottom layer of the bus at first. 29 passengers get on the bus at the bus stop. How many passengers are on the bus now?",
+      "prompt": "There are 11 passengers on the upper layer and 24 at the bottom at first. 29 get on at the bus stop. How many passengers now? ___ + ___ + ___ = ___",
       "format": "working + sentence",
       "answerRaw": "11 + 24 + 29 = 64",
       "picture": "",
@@ -3042,12 +3140,15 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "11+24+29=64"
+          "11",
+          "24",
+          "29",
+          "64"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf2"
     },
@@ -3060,7 +3161,7 @@ window.AVERY_ALL = {
       "q": "1",
       "type": "addition from picture",
       "typeGroup": "addition calculation",
-      "prompt": "There are 8 roses. Add 6 more roses. □ ○ □ = □ ; There are □ roses altogether.",
+      "prompt": "There are 8 roses. Add 6 more roses. Expression: ___ + ___ = ___ . Altogether: ___",
       "format": "equation + number",
       "answerRaw": "8 + 6 = 14; 14",
       "picture": "8 roses + 6 circled roses",
@@ -3077,12 +3178,15 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "8+6=14;14"
+          "8",
+          "6",
+          "14",
+          "14"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf2"
     },
@@ -3167,7 +3271,7 @@ window.AVERY_ALL = {
       "typeGroup": "missing number / equality",
       "prompt": "□ + 7 = 15, 7 + □ = ___.",
       "format": "number",
-      "answerRaw": "8",
+      "answerRaw": "15 (□=8; 7+8=15)",
       "picture": "",
       "parts": [
         {
@@ -3184,7 +3288,7 @@ window.AVERY_ALL = {
       "check": {
         "mode": "blanks",
         "accept": [
-          "8"
+          "15"
         ],
         "parts": [],
         "note": ""
@@ -3270,7 +3374,7 @@ window.AVERY_ALL = {
       "q": "7",
       "type": "addition word problem (select relevant)",
       "typeGroup": "word problem (addition)",
-      "prompt": "There are 5 flowers, 8 dogs and 9 cats in a garden. How many animals are there altogether?",
+      "prompt": "There are 5 flowers, 8 dogs and 9 cats in a garden. How many animals altogether? ___ + ___ = ___",
       "format": "working + sentence",
       "answerRaw": "8 + 9 = 17",
       "picture": "",
@@ -3287,12 +3391,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "8+9=17"
+          "8",
+          "9",
+          "17"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf2"
     },
@@ -3843,7 +3949,7 @@ window.AVERY_ALL = {
       "q": "4",
       "type": "ordering mixed representations",
       "typeGroup": "order or compare numbers",
-      "prompt": "Arrange the numbers below in ascending order. Write the answers in numerals.",
+      "prompt": "Arrange in ascending order. ___  ___  ___",
       "format": "list",
       "answerRaw": "32, 50, 63",
       "picture": "flag 50, \"Sixty-three\", abacus T=3 U=2",
@@ -3860,15 +3966,13 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "32|50|63"
-        ],
-        "parts": [
           "32",
           "50",
           "63"
         ],
+        "parts": [],
         "note": ""
       },
       "pdf": "pdf2"
@@ -3936,7 +4040,11 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "forty-eight"
+          "forty-eight",
+          "forty eight",
+          "48",
+          "Forty-eight",
+          "Forty eight"
         ],
         "parts": [],
         "note": ""
@@ -3994,7 +4102,7 @@ window.AVERY_ALL = {
       "q": "8",
       "type": "read abacus in words; place value",
       "typeGroup": "place value / read and form numbers",
-      "prompt": "8a: The abacus on the right shows the number ___ (write in words). | 8b: '8' is in the units place. It stands for ___. | 8c: The number in the tens place is '__'. It stands for ___.",
+      "prompt": "8a: The abacus shows the number (choose the words). | 8b: '8' is in the units place. It stands for ___. | 8c: The number in the tens place is ___. It stands for ___.",
       "format": "words; number; digit + value",
       "answerRaw": "8a: fifty-eight | 8b: 8 | 8c: 5; 50",
       "picture": "abacus T=5, U=8",
@@ -4029,14 +4137,26 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks_choice",
         "accept": [
-          "fifty-eight;8;5;50",
-          "fifty eight;8;5;50",
-          "58;8;5;50"
+          "8",
+          "5",
+          "50"
+        ],
+        "choiceGroups": [
+          {
+            "label": "8a write in words",
+            "options": [
+              "fifty-eight",
+              "eighty-five",
+              "fifty",
+              "eight"
+            ],
+            "answer": "fifty-eight"
+          }
         ],
         "parts": [],
-        "note": ""
+        "note": "8b units value; 8c tens digit and value"
       },
       "pdf": "pdf2"
     },
@@ -4360,7 +4480,7 @@ window.AVERY_ALL = {
       "q": "6",
       "type": "ordering odd numbers",
       "typeGroup": "odd and even numbers",
-      "prompt": "Arrange the odd numbers below from the largest to the smallest. 81 73 94 57 60 85",
+      "prompt": "Arrange the odd numbers from largest to smallest (from 81 73 94 57 60 85). ___  ___  ___  ___",
       "format": "list",
       "answerRaw": "85, 81, 73, 57 (first number partly smudged, reads 81)",
       "picture": "",
@@ -4377,16 +4497,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "85|81|73|57"
-        ],
-        "parts": [
           "85",
           "81",
           "73",
           "57"
         ],
+        "parts": [],
         "note": ""
       },
       "pdf": "pdf3"
@@ -4435,9 +4553,36 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
-        "accept": [
-          "7a: > | 7b: = | 7c: <"
+        "mode": "blanks_choice",
+        "accept": [],
+        "choiceGroups": [
+          {
+            "label": "7a: 78 □ 44",
+            "options": [
+              ">",
+              "<",
+              "="
+            ],
+            "answer": ">"
+          },
+          {
+            "label": "7b: 7+8 □ 6+9",
+            "options": [
+              ">",
+              "<",
+              "="
+            ],
+            "answer": "="
+          },
+          {
+            "label": "7c: Thirty-two □ eighty-two",
+            "options": [
+              ">",
+              "<",
+              "="
+            ],
+            "answer": "<"
+          }
         ],
         "parts": [],
         "note": ""
@@ -4545,9 +4690,13 @@ window.AVERY_ALL = {
         "mode": "text",
         "accept": [
           "2nd;4th",
-          "second;fourth",
           "2nd,4th",
-          "second,fourth"
+          "2nd 4th",
+          "second;fourth",
+          "second,fourth",
+          "second fourth",
+          "2nd;fourth",
+          "second;4th"
         ],
         "parts": [],
         "note": ""
@@ -4563,7 +4712,7 @@ window.AVERY_ALL = {
       "q": "2",
       "type": "ordinal in a line; count letters to the right; nth to the left",
       "typeGroup": "ordinal position",
-      "prompt": "2a: Letter I is in the ___ place. | 2b: There are ___ letters on the right of Letter F. | 2c: The third symbol on the left of Letter D is Letter ___.",
+      "prompt": "Letter A is in the first place. Fill in the blanks with words. | 2a: Letter I is in the ___ place. | 2b: There are ___ letters on the right of Letter F. | 2c: The third symbol on the left of Letter D is Letter ___.",
       "format": "ordinal word; number word; letter",
       "answerRaw": "2a: ninth | 2b: five | 2c: G",
       "picture": "letters J I H G F E D C B A (A first)",
@@ -4598,12 +4747,35 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks_choice",
         "accept": [
-          "2a: ninth | 2b: five | 2c: G"
+          "5"
+        ],
+        "choiceGroups": [
+          {
+            "label": "2a Letter I place",
+            "options": [
+              "seventh",
+              "eighth",
+              "ninth",
+              "tenth"
+            ],
+            "answer": "ninth"
+          },
+          {
+            "label": "2c third symbol on the left",
+            "options": [
+              "E",
+              "F",
+              "G",
+              "H",
+              "I"
+            ],
+            "answer": "G"
+          }
         ],
         "parts": [],
-        "note": ""
+        "note": "2b: five letters on right of F"
       },
       "pdf": "pdf3"
     },
@@ -4635,7 +4807,13 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "first box|second level"
+          "first box|second level",
+          "first box, second level",
+          "first box second level",
+          "1st box|2nd level",
+          "1st box, 2nd level",
+          "box 1|level 2",
+          "first|second"
         ],
         "parts": [
           "first box",
@@ -4676,7 +4854,10 @@ window.AVERY_ALL = {
           "third box|fourth level",
           "third box, fourth level",
           "third box fourth level",
-          "3rd box|4th level"
+          "3rd box|4th level",
+          "3rd box, 4th level",
+          "box 3|level 4",
+          "third|fourth"
         ],
         "parts": [
           "third box",
@@ -5195,7 +5376,7 @@ window.AVERY_ALL = {
       "q": "1",
       "type": "addition from picture",
       "typeGroup": "addition calculation",
-      "prompt": "Fill in the blanks. Expression □ ○ □ = □. There are ___ flowers altogether.",
+      "prompt": "Fill in the blanks. Expression: ___ + ___ = ___ . There are ___ flowers altogether.",
       "format": "equation + number",
       "answerRaw": "6 + 5 = 11; 11",
       "picture": "left 6 flowers, right 5 flowers",
@@ -5212,12 +5393,15 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "6+5=11;11"
+          "6",
+          "5",
+          "11",
+          "11"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf4"
     },
@@ -5304,7 +5488,7 @@ window.AVERY_ALL = {
       "q": "1",
       "type": "addition chain",
       "typeGroup": "addition calculation",
-      "prompt": "A. Do the sums. 8 + 8 = ___ ; + 9",
+      "prompt": "A. Do the sums. 8 + 8 = ___ ; then + 9 = ___",
       "format": "number + chain",
       "answerRaw": "16; 25",
       "picture": "",
@@ -5321,9 +5505,10 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "16; 25"
+          "16",
+          "25"
         ],
         "parts": [],
         "note": ""
@@ -5457,7 +5642,7 @@ window.AVERY_ALL = {
       "q": "5",
       "type": "dozen word problem",
       "typeGroup": "dozen / half dozen",
-      "prompt": "Frankie wants to buy one dozen of muffins. He has to buy one Box ___ and one Box ___ of muffins.",
+      "prompt": "Frankie wants to buy one dozen of muffins. He has to buy which two boxes? (pick two)",
       "format": "letters",
       "answerRaw": "A and C (4 + 8 = 12); order either way",
       "picture": "boxes A4, B6, C8, D9 muffins",
@@ -5474,17 +5659,19 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "mc_multi",
         "accept": [
-          "A,C",
-          "C,A",
-          "A and C",
-          "C and A",
-          "AC",
-          "CA"
+          "A",
+          "C"
+        ],
+        "choices": [
+          "A",
+          "B",
+          "C",
+          "D"
         ],
         "parts": [],
-        "note": ""
+        "note": "one dozen muffins: two boxes"
       },
       "pdf": "pdf4"
     },
@@ -5533,7 +5720,7 @@ window.AVERY_ALL = {
       "q": "1",
       "type": "addition word problem (select relevant)",
       "typeGroup": "word problem (addition)",
-      "prompt": "There are 9 cows, 7 trees and 8 goats in a farm. How many animals are there altogether?",
+      "prompt": "There are 9 cows, 7 trees and 8 goats in a farm. How many animals are there altogether? Expression: ___ + ___ = ___",
       "format": "working + sentence",
       "answerRaw": "9 + 8 = 17; 17 animals",
       "picture": "",
@@ -5550,12 +5737,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "9+8=17;17animals"
+          "9",
+          "8",
+          "17"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf4"
     },
@@ -5568,7 +5757,7 @@ window.AVERY_ALL = {
       "q": "2",
       "type": "repeated addition word problem",
       "typeGroup": "word problem (addition)",
-      "prompt": "There were 6 pieces of chocolates in a box. Sam bought 2 boxes of chocolates. How many pieces of chocolates did Sam buy altogether?",
+      "prompt": "There were 6 pieces of chocolates in a box. Sam bought 2 boxes of chocolates. How many pieces of chocolates did Sam buy altogether? Expression: ___ + ___ = ___",
       "format": "working + sentence",
       "answerRaw": "6 + 6 = 12; 12 pieces",
       "picture": "",
@@ -5585,12 +5774,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "6+6=12;12pieces"
+          "6",
+          "6",
+          "12"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf4"
     },
@@ -5603,7 +5794,7 @@ window.AVERY_ALL = {
       "q": "3",
       "type": "challenge: half / original amount",
       "typeGroup": "word problem (addition)",
-      "prompt": "There is a box of eggs. After eating half of the box, 8 eggs are left. How many eggs are there in the box originally?",
+      "prompt": "There is a box of eggs. After eating half of the box, 8 eggs are left. How many eggs are there in the box originally? Expression: ___ + ___ = ___",
       "format": "working + sentence",
       "answerRaw": "8 + 8 = 16; 16 eggs",
       "picture": "",
@@ -5620,12 +5811,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "8+8=16;16eggs"
+          "8",
+          "8",
+          "16"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf4"
     },
@@ -5858,13 +6051,47 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
-        "accept": [
-          "taller|taller|C|B,A,C",
-          "taller,taller,C,B,A,C"
+        "mode": "blanks_choice",
+        "accept": [],
+        "choiceGroups": [
+          {
+            "label": "1a Tree A vs B",
+            "options": [
+              "taller",
+              "shorter"
+            ],
+            "answer": "taller"
+          },
+          {
+            "label": "1b Tree C vs A",
+            "options": [
+              "taller",
+              "shorter"
+            ],
+            "answer": "taller"
+          },
+          {
+            "label": "1c tallest",
+            "options": [
+              "A",
+              "B",
+              "C"
+            ],
+            "answer": "C"
+          },
+          {
+            "label": "1d shortest to tallest",
+            "options": [
+              "B,A,C",
+              "A,B,C",
+              "C,A,B",
+              "B,C,A"
+            ],
+            "answer": "B,A,C"
+          }
         ],
         "parts": [],
-        "note": "1a taller; 1b taller; 1c C; 1d B,A,C"
+        "note": ""
       },
       "pdf": "pdf4"
     },
@@ -6224,7 +6451,7 @@ window.AVERY_ALL = {
           "8"
         ],
         "parts": [],
-        "note": ""
+        "note": " | count-from-scan; inventory disagreed or unclear"
       },
       "pdf": "pdf4"
     },
@@ -6259,7 +6486,7 @@ window.AVERY_ALL = {
           "3"
         ],
         "parts": [],
-        "note": "",
+        "note": " | count-from-scan; inventory disagreed or unclear",
         "choiceGroups": [
           {
             "label": "Circle:",
@@ -6381,10 +6608,10 @@ window.AVERY_ALL = {
       "check": {
         "mode": "blanks",
         "accept": [
-          "9"
+          "10"
         ],
         "parts": [],
-        "note": ""
+        "note": "book to elephant: 10 paperclips"
       },
       "pdf": "pdf4"
     },
@@ -6416,10 +6643,10 @@ window.AVERY_ALL = {
       "check": {
         "mode": "blanks",
         "accept": [
-          "4"
+          "5"
         ],
         "parts": [],
-        "note": ""
+        "note": "farthest 10 minus nearest 5 = 5"
       },
       "pdf": "pdf4"
     },
@@ -6687,9 +6914,16 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "choice",
         "accept": [
-          "Ray and Barry"
+          "Ray and Barry",
+          "Barry and Ray"
+        ],
+        "choices": [
+          "Yannis and Barry",
+          "Ray and Barry",
+          "Ray and Sandy",
+          "Barry and Sandy"
         ],
         "parts": [],
         "note": ""
@@ -6765,9 +6999,18 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "choice",
         "accept": [
-          "the mall"
+          "the mall",
+          "mall",
+          "Mall",
+          "The mall"
+        ],
+        "choices": [
+          "the fire station",
+          "the mall",
+          "the school",
+          "the post office"
         ],
         "parts": [],
         "note": ""
@@ -6878,7 +7121,11 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "L|K|Y|A|W|1|4"
+          "L|K|Y|A|W|1|4",
+          "L,K,Y,A,W,1,4",
+          "LKYAW14",
+          "L K Y A W 1 4",
+          "L, K, Y, A, W, 1, 4"
         ],
         "parts": [
           "L",
@@ -6889,7 +7136,7 @@ window.AVERY_ALL = {
           "1",
           "4"
         ],
-        "note": ""
+        "note": " | letter-set"
       },
       "pdf": "pdf5"
     },
@@ -6921,13 +7168,17 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "C|0"
+          "C|0",
+          "C,0",
+          "C0",
+          "C 0",
+          "C, 0"
         ],
         "parts": [
           "C",
           "0"
         ],
-        "note": ""
+        "note": " | letter-set"
       },
       "pdf": "pdf5"
     },
@@ -6959,7 +7210,11 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "U|D|R|2"
+          "U|D|R|2",
+          "U,D,R,2",
+          "UDR2",
+          "U D R 2",
+          "U, D, R, 2"
         ],
         "parts": [
           "U",
@@ -6967,7 +7222,7 @@ window.AVERY_ALL = {
           "R",
           "2"
         ],
-        "note": ""
+        "note": " | letter-set"
       },
       "pdf": "pdf5"
     },
@@ -6999,13 +7254,17 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "B|H"
+          "B|H",
+          "B,H",
+          "BH",
+          "B H",
+          "B, H"
         ],
         "parts": [
           "B",
           "H"
         ],
-        "note": ""
+        "note": " | letter-set"
       },
       "pdf": "pdf5"
     },
@@ -7039,11 +7298,15 @@ window.AVERY_ALL = {
         "accept": [
           "D|G",
           "D,G",
-          "G|D",
-          "G,D"
+          "DG",
+          "D G",
+          "D, G"
         ],
-        "parts": [],
-        "note": "rectangles D and G"
+        "parts": [
+          "D",
+          "G"
+        ],
+        "note": "rectangles D and G | letter-set"
       },
       "pdf": "pdf5"
     },
@@ -7075,13 +7338,17 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "A|F"
+          "A|F",
+          "A,F",
+          "AF",
+          "A F",
+          "A, F"
         ],
         "parts": [
           "A",
           "F"
         ],
-        "note": ""
+        "note": " | letter-set"
       },
       "pdf": "pdf5"
     },
@@ -7113,7 +7380,8 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "pentagon"
+          "pentagon",
+          "Pentagon"
         ],
         "parts": [
           "pentagon"
@@ -7150,7 +7418,8 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "circle"
+          "circle",
+          "Circle"
         ],
         "parts": [
           "circle"
@@ -7220,7 +7489,8 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "rectangle"
+          "rectangle",
+          "Rectangle"
         ],
         "parts": [
           "rectangle"
@@ -7293,7 +7563,11 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "pentagons|triangle"
+          "pentagons|triangle",
+          "pentagons,triangle",
+          "pentagon|triangle",
+          "2 pentagons|1 triangle",
+          "two pentagons|one triangle"
         ],
         "parts": [
           "pentagons",
@@ -7543,13 +7817,34 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks_choice",
         "accept": [
-          "quadrilateral|pentagon|2",
-          "quadrilateral,pentagon,2"
+          "2"
+        ],
+        "choiceGroups": [
+          {
+            "label": "6a four geo-strips",
+            "options": [
+              "triangle",
+              "quadrilateral",
+              "pentagon",
+              "hexagon"
+            ],
+            "answer": "quadrilateral"
+          },
+          {
+            "label": "6b one more strip",
+            "options": [
+              "triangle",
+              "quadrilateral",
+              "pentagon",
+              "hexagon"
+            ],
+            "answer": "pentagon"
+          }
         ],
         "parts": [],
-        "note": "6a quadrilateral; 6b pentagon; 6c 2"
+        "note": "6a quadrilateral; 6b pentagon; 6c 2 strips left"
       },
       "pdf": "pdf5"
     },
@@ -8316,7 +8611,7 @@ window.AVERY_ALL = {
       "q": "7",
       "type": "make equation from cards",
       "typeGroup": "addition calculation",
-      "prompt": "Put the number cards in the boxes to form an equation. 49, 84, 35",
+      "prompt": "Put the number cards in the boxes to form an equation. 49, 84, 35 ___ + ___ = ___",
       "format": "equation",
       "answerRaw": "49 + 35 = 84",
       "picture": "",
@@ -8333,12 +8628,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "49+35=84"
+          "49",
+          "35",
+          "84"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf5"
     },
@@ -8458,7 +8755,7 @@ window.AVERY_ALL = {
       "q": "1",
       "type": "inverse addition word problem",
       "typeGroup": "word problem (addition)",
-      "prompt": "14 chocolate cakes and 15 strawberry cakes were sold and there are 2 chocolate cakes and 3 strawberry cakes left. How many chocolate cakes were there in the store at first?",
+      "prompt": "14 chocolate cakes and 15 strawberry cakes were sold and there are 2 chocolate cakes and 3 strawberry cakes left. How many chocolate cakes were there in the store at first? ___ + ___ = ___",
       "format": "working + column",
       "answerRaw": "14 + 2 = 16",
       "picture": "",
@@ -8475,12 +8772,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "14+2=16"
+          "14",
+          "2",
+          "16"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf5"
     },
@@ -8493,7 +8792,7 @@ window.AVERY_ALL = {
       "q": "2",
       "type": "addition word problem",
       "typeGroup": "word problem (addition)",
-      "prompt": "Olivia wants to buy a pencil case. She had $75 but it is not enough. She borrowed $33 from her dad. How much is the pencil case?",
+      "prompt": "Olivia wants to buy a pencil case. She had $75 but it is not enough. She borrowed $33 from her dad. How much is the pencil case? ___ + ___ = ___",
       "format": "working + column",
       "answerRaw": "75 + 33 = 108 (assumes borrowed amount is exactly the shortage)",
       "picture": "",
@@ -8510,12 +8809,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "75+33=108"
+          "75",
+          "33",
+          "108"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf5"
     },
@@ -9954,13 +10255,10 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
-        "accept": [
-          "twelve, sixteen, eighteen, fifteen, thirty, forty-five, fifty, seventy, eighty, one hundred",
-          "twelve sixteen eighteen fifteen thirty forty-five fifty seventy eighty one hundred"
-        ],
+        "mode": "parent",
+        "accept": [],
         "parts": [],
-        "note": "Order: six twos, eight twos, nine twos, three fives, six fives, nine fives, five tens, seven tens, eight tens, ten tens. Separate with commas."
+        "note": "請家長對住工作紙：用英文寫 2、5、10 嘅倍數。"
       },
       "pdf": "pdf6"
     },
@@ -10039,7 +10337,7 @@ window.AVERY_ALL = {
       "q": "1",
       "type": "which clock",
       "typeGroup": "read or draw a clock",
-      "prompt": "Which clock below shows half past 6? Circle it.",
+      "prompt": "Which clock below shows half past 6?",
       "format": "circle clock",
       "answerRaw": "leftmost clock (hour between 6 and 7, minute at 6)",
       "picture": "4 clocks: half past 6, half past 9, 6 o'clock, half past 5",
@@ -10056,12 +10354,18 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "mc",
         "accept": [
-          "leftmost clock"
+          "A"
+        ],
+        "choices": [
+          "A",
+          "B",
+          "C",
+          "D"
         ],
         "parts": [],
-        "note": ""
+        "note": "A shows half past 6"
       },
       "pdf": "pdf6"
     },
@@ -10093,7 +10397,9 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "half past one"
+          "half past one",
+          "1:30",
+          "half past 1"
         ],
         "parts": [],
         "note": ""
@@ -10128,7 +10434,9 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "half past six"
+          "half past six",
+          "6:30",
+          "half past 6"
         ],
         "parts": [],
         "note": ""
@@ -10229,7 +10537,9 @@ window.AVERY_ALL = {
       "check": {
         "mode": "text",
         "accept": [
-          "half past four"
+          "half past four",
+          "4:30",
+          "half past 4"
         ],
         "parts": [],
         "note": ""
@@ -10336,7 +10646,11 @@ window.AVERY_ALL = {
         "accept": [
           "3 o'clock",
           "three o'clock",
-          "3 oclock"
+          "3 oclock",
+          "3 o’clock",
+          "3",
+          "3:00",
+          "three o’clock"
         ],
         "parts": [],
         "note": ""
@@ -10696,10 +11010,10 @@ window.AVERY_ALL = {
       "q": "3",
       "type": "count; fewer/more; difference; expression",
       "typeGroup": "more / fewer / difference",
-      "prompt": "3a: (cupcakes) (pies) | 3b: ___ (fewer / more) cupcakes than pies | 3c: ___ (fewer / more) pies than cupcakes | 3d: The difference between cupcakes and pies is ___. | 3e: Expression: ___ − ___ = ___",
+      "prompt": "3a: cupcakes ___ ; pies ___ | 3b: ___ (fewer / more) cupcakes than pies | 3c: ___ (fewer / more) pies than cupcakes | 3d: The difference between cupcakes and pies is ___. | 3e: Expression: ___ − ___ = ___",
       "format": "numbers; circle; number; expression",
       "answerRaw": "3a: 3; 5 | 3b: 2 fewer | 3c: 2 more | 3d: 2 | 3e: 5 − 3 = 2",
-      "picture": "",
+      "picture": "pictogram: 3 cupcakes, 5 pies",
       "parts": [
         {
           "part": "3a",
@@ -10749,12 +11063,35 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks_choice",
         "accept": [
-          "3a:3;5|3b:2fewer|3c:2more|3d:2|3e:5-3=2"
+          "3",
+          "5",
+          "2",
+          "5",
+          "3",
+          "2"
+        ],
+        "choiceGroups": [
+          {
+            "label": "3b cupcakes than pies",
+            "options": [
+              "fewer",
+              "more"
+            ],
+            "answer": "fewer"
+          },
+          {
+            "label": "3c pies than cupcakes",
+            "options": [
+              "fewer",
+              "more"
+            ],
+            "answer": "more"
+          }
         ],
         "parts": [],
-        "note": ""
+        "note": "pictogram counts"
       },
       "pdf": "pdf6"
     },
@@ -11005,7 +11342,7 @@ window.AVERY_ALL = {
       "q": "5",
       "type": "queue: behind",
       "typeGroup": "position words (left/right/over/under/between/front/behind)",
-      "prompt": "Read the descriptions and fill in the names. Mark is behind John.",
+      "prompt": "Read the descriptions and fill in the names. Mark is behind John. Which name goes with the boy?",
       "format": "name",
       "answerRaw": "the boy third from the lift = Mark",
       "picture": "queue facing lift: girl, John, boy, girl",
@@ -11022,14 +11359,18 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "choice",
         "accept": [
-          "the boy third from the lift = Mark"
+          "Mark"
         ],
-        "parts": [
-          "the boy third from the lift = Mark"
+        "choices": [
+          "John",
+          "Mark",
+          "Jasmine",
+          "Sandy"
         ],
-        "note": ""
+        "parts": [],
+        "note": "Mark is behind John → third from lift"
       },
       "pdf": "pdf7"
     },
@@ -11042,7 +11383,7 @@ window.AVERY_ALL = {
       "q": "6",
       "type": "queue: between",
       "typeGroup": "position words (left/right/over/under/between/front/behind)",
-      "prompt": "John is between Jasmine and Mark.",
+      "prompt": "Read the descriptions and fill in the names. John is between Jasmine and Mark. Which name goes with the first girl?",
       "format": "name",
       "answerRaw": "first girl = Jasmine",
       "picture": "same queue",
@@ -11059,13 +11400,17 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "choice",
         "accept": [
-          "first girl = Jasmine"
+          "Jasmine"
         ],
-        "parts": [
-          "first girl = Jasmine"
+        "choices": [
+          "John",
+          "Mark",
+          "Jasmine",
+          "Sandy"
         ],
+        "parts": [],
         "note": ""
       },
       "pdf": "pdf7"
@@ -11079,7 +11424,7 @@ window.AVERY_ALL = {
       "q": "7",
       "type": "queue: last",
       "typeGroup": "position words (left/right/over/under/between/front/behind)",
-      "prompt": "Sandy is the last in the queue.",
+      "prompt": "Read the descriptions and fill in the names. Sandy is the last in the queue. Which name goes with the last girl?",
       "format": "name",
       "answerRaw": "last girl = Sandy",
       "picture": "same queue",
@@ -11096,13 +11441,17 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "choice",
         "accept": [
-          "last girl = Sandy"
+          "Sandy"
         ],
-        "parts": [
-          "last girl = Sandy"
+        "choices": [
+          "John",
+          "Mark",
+          "Jasmine",
+          "Sandy"
         ],
+        "parts": [],
         "note": ""
       },
       "pdf": "pdf7"
@@ -11348,7 +11697,7 @@ window.AVERY_ALL = {
       "q": "3",
       "type": "ordering mixed representations",
       "typeGroup": "order or compare numbers",
-      "prompt": "Arrange the following numbers from the greatest to the smallest. (Write in numerals)",
+      "prompt": "Arrange from greatest to smallest (numerals): ___ > ___ > ___",
       "format": "ordered numerals",
       "answerRaw": "35 > 34 > 34 (abacus 34; \"Thirty-four\"; base-10 blocks 3 tens + 5 = 35)",
       "picture": "abacus T3 U4; word; 3 tens rods + 5 units",
@@ -11365,12 +11714,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "35>34>34"
+          "35",
+          "34",
+          "34"
         ],
         "parts": [],
-        "note": ""
+        "note": "greatest to smallest; two representations both 34"
       },
       "pdf": "pdf7"
     },
@@ -11418,7 +11769,7 @@ window.AVERY_ALL = {
       "q": "5",
       "type": "ordinal position in queue; ordinal / remaining",
       "typeGroup": "ordinal position",
-      "prompt": "5: Students are lining up to wait for the bus. Joey is the seventh person in the line. | 5a: Peter is the ___ person in the line. | 5b: Two students get on the bus. There are ___ students in the line now.",
+      "prompt": "Students are lining up to wait for the bus. Joey is the seventh person in the line. | 5a: Peter is the ___ person in the line. | 5b: Two students get on the bus. There are ___ students in the line now.",
       "format": "ordinal; number",
       "answerRaw": "5a: fourth | 5b: 6",
       "picture": "8 students; front is the bus on the right; Joey 2nd from left",
@@ -11444,12 +11795,24 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks_choice",
         "accept": [
-          "fourth;6",
-          "4th;6",
-          "fourth,6",
-          "4th,6"
+          "6"
+        ],
+        "choiceGroups": [
+          {
+            "label": "5a Peter is the ___ person",
+            "options": [
+              "first",
+              "second",
+              "third",
+              "fourth",
+              "fifth",
+              "sixth",
+              "seventh"
+            ],
+            "answer": "fourth"
+          }
         ],
         "parts": [],
         "note": ""
@@ -11465,7 +11828,7 @@ window.AVERY_ALL = {
       "q": "6",
       "type": "dozen, choose two groups",
       "typeGroup": "skip counting in 2s, 5s or 10s",
-      "prompt": "Elly wants to buy one dozen of cupcakes. She has to buy one Box ___ and one Box ___.",
+      "prompt": "Elly wants to buy one dozen of cupcakes. She has to buy which two boxes? (pick two)",
       "format": "box letters",
       "answerRaw": "B and D (4 + 8 = 12)",
       "picture": "A 3, B 4, C 5, D 8 cupcakes",
@@ -11482,14 +11845,16 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "mc_multi",
         "accept": [
-          "B,D",
-          "D,B",
-          "B and D",
-          "D and B",
-          "BD",
-          "DB"
+          "B",
+          "D"
+        ],
+        "choices": [
+          "A",
+          "B",
+          "C",
+          "D"
         ],
         "parts": [],
         "note": ""
@@ -11570,10 +11935,18 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "choice",
         "accept": [
           "fifth",
           "5th"
+        ],
+        "choices": [
+          "first",
+          "second",
+          "third",
+          "fourth",
+          "fifth",
+          "sixth"
         ],
         "parts": [],
         "note": ""
@@ -11700,7 +12073,7 @@ window.AVERY_ALL = {
       "q": "12",
       "type": "word problem select data, show working",
       "typeGroup": "word problem (addition)",
-      "prompt": "A basket has 6 apples, 5 toy cars, and 8 oranges. How many fruits are there altogether? (3 marks)",
+      "prompt": "A basket has 6 apples, 5 toy cars, and 8 oranges. How many fruits are there altogether? (3 marks) ___ + ___ = ___",
       "format": "working + sentence",
       "answerRaw": "6 + 8 = 14",
       "picture": "",
@@ -11717,12 +12090,14 @@ window.AVERY_ALL = {
       ],
       "unclear": false,
       "check": {
-        "mode": "text",
+        "mode": "blanks",
         "accept": [
-          "6+8=14"
+          "6",
+          "8",
+          "14"
         ],
         "parts": [],
-        "note": ""
+        "note": "was text expression"
       },
       "pdf": "pdf7"
     },
