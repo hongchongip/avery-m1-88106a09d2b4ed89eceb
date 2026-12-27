@@ -123,13 +123,188 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
 @keyframes celebratePop{0%{transform:scale(1)}35%{transform:scale(1.025)}100%{transform:scale(1)}}
 #card.celebrate{animation:celebratePop .45s ease}
 @media (max-width:640px){.speak-btn{font-size:16px;height:42px;padding:0 12px}}
+
+/* ===== Rumi visual + motion upgrade (2026-12-27) ===== */
+:root{ --st-a:#a879ff; --st-b:#ff7cc0; --st-c:#ffd24a; --st-glow:rgba(168,121,255,.55); --st-bg1:#fff0f8; --st-bg2:#f1e8ff; --st-bg3:#fff7d6; }
+body{ background:linear-gradient(160deg,var(--st-bg1) 0%,var(--st-bg2) 55%,var(--st-bg3) 100%); background-attachment:fixed; transition:background .8s ease; }
+body[data-stage="0"]{ --st-a:#a879ff; --st-b:#ff7cc0; --st-c:#ffd24a; --st-glow:rgba(168,121,255,.55); --st-bg1:#fff0f8; --st-bg2:#f1e8ff; --st-bg3:#fff7d6; }
+body[data-stage="1"]{ --st-a:#2f7bff; --st-b:#7a5cff; --st-c:#3fe0ff; --st-glow:rgba(63,180,255,.6); --st-bg1:#eef4ff; --st-bg2:#e9e6ff; --st-bg3:#e3fbff; }
+body[data-stage="2"]{ --st-a:#f5b400; --st-b:#ff9f1c; --st-c:#ffe680; --st-glow:rgba(255,196,40,.65); --st-bg1:#fff8e1; --st-bg2:#fff1c9; --st-bg3:#fffbe8; }
+body[data-stage="3"]{ --st-a:#d63bff; --st-b:#7b2cff; --st-c:#ff5fd2; --st-glow:rgba(214,59,255,.6); --st-bg1:#fbeeff; --st-bg2:#efe4ff; --st-bg3:#ffe9fb; }
+body[data-stage="4"]{ --st-a:#ff8fb8; --st-b:#c9a0ff; --st-c:#ffd6a5; --st-glow:rgba(255,160,200,.6); --st-bg1:#fff1f6; --st-bg2:#f6efff; --st-bg3:#fff6ea; }
+body[data-stage="5"]{ --st-a:#ff6fb5; --st-b:#8a5cff; --st-c:#3fd6c0; --st-glow:rgba(255,140,210,.6); --st-bg1:#fff0f8; --st-bg2:#eef0ff; --st-bg3:#eafff8; }
+
+/* living concert background */
+#stageBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#app{position:relative;z-index:1}
+.beam{position:absolute;top:-30vh;width:26vw;height:160vh;transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 75%);filter:blur(6px);mix-blend-mode:screen;opacity:.55;animation:beamSway 9s ease-in-out infinite alternate}
+.beam.b1{left:6%;background:linear-gradient(180deg,color-mix(in srgb,var(--st-a) 55%,white),transparent 75%);transform:rotate(18deg)}
+.beam.b2{left:42%;animation-duration:12s;animation-delay:-4s;transform:rotate(-6deg);background:linear-gradient(180deg,color-mix(in srgb,var(--st-c) 60%,white),transparent 75%)}
+.beam.b3{right:4%;animation-duration:10s;animation-delay:-7s;transform:rotate(-20deg);background:linear-gradient(180deg,color-mix(in srgb,var(--st-b) 55%,white),transparent 75%)}
+@keyframes beamSway{0%{transform:rotate(-22deg)}100%{transform:rotate(22deg)}}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;animation:orbFloat linear infinite;background:radial-gradient(circle at 35% 30%,#fff,var(--st-a) 45%,transparent 72%)}
+.orb.o2,.orb.o5{background:radial-gradient(circle at 35% 30%,#fff,var(--st-b) 45%,transparent 72%)}
+.orb.o3,.orb.o6{background:radial-gradient(circle at 35% 30%,#fff,var(--st-c) 45%,transparent 72%)}
+@keyframes orbFloat{0%{transform:translate3d(0,20vh,0) scale(.8);opacity:0}15%{opacity:.6}85%{opacity:.5}100%{transform:translate3d(6vw,-120vh,0) scale(1.15);opacity:0}}
+.stagefloor{position:absolute;left:0;right:0;bottom:0;height:18vh;background:radial-gradient(ellipse at 50% 100%,var(--st-glow),transparent 70%);opacity:.45;animation:floorPulse 4s ease-in-out infinite}
+@keyframes floorPulse{0%,100%{opacity:.3}50%{opacity:.55}}
+
+/* cover */
+#coverView{background:radial-gradient(circle at 20% 15%,rgba(255,245,184,.55) 0 12%,transparent 30%),radial-gradient(circle at 85% 80%,rgba(255,194,226,.5) 0 14%,transparent 34%),linear-gradient(165deg,#3a1670 0%,#7a35c8 48%,#c43fa0 100%)}
+.cover-rays{position:absolute;left:50%;top:50%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.10) 0deg 8deg,transparent 8deg 22deg);animation:spinRays 40s linear infinite;pointer-events:none}
+@keyframes spinRays{to{transform:rotate(360deg)}}
+.cover-card{position:relative;z-index:1}
+.cover-card img{border-radius:24px;box-shadow:0 0 0 4px rgba(255,255,255,.7),0 0 36px rgba(255,210,80,.55);animation:coverFloat 4.5s ease-in-out infinite}
+@keyframes coverFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cover-card .go{animation:goPulse 1.8s ease-in-out infinite}
+@keyframes goPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* living mascot */
+.stage{align-items:center}
+.mascot-wrap{position:relative;flex:none;width:200px;height:200px;display:flex;align-items:center;justify-content:center}
+.mascot-aura{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,var(--st-a),var(--st-c),var(--st-b),var(--st-a));filter:blur(10px);opacity:.75;animation:spinRays 7s linear infinite}
+.mascot-ring{position:absolute;inset:2px;border-radius:50%;border:3px dashed rgba(255,255,255,.85);box-shadow:0 0 18px var(--st-glow), inset 0 0 18px var(--st-glow);animation:spinRays 14s linear infinite reverse}
+.stage img#mascot{position:relative;width:184px;height:184px;object-fit:cover;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 24px rgba(59,36,99,.28);animation:mascotIdle 3.2s ease-in-out infinite;transform-origin:50% 90%;background:#fff}
+@keyframes mascotIdle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.015)}}
+.mascot-sparkles{position:absolute;inset:-14px;pointer-events:none}
+.mascot-sparkles i{position:absolute;font-style:normal;font-size:18px;color:#fff;text-shadow:0 0 8px var(--st-a),0 0 14px var(--st-c);animation:sparkTw 2.4s ease-in-out infinite}
+.mascot-sparkles i:nth-child(1){left:2%;top:18%}
+.mascot-sparkles i:nth-child(2){right:0;top:8%;animation-delay:-.6s;font-size:14px}
+.mascot-sparkles i:nth-child(3){right:6%;bottom:10%;animation-delay:-1.2s}
+.mascot-sparkles i:nth-child(4){left:8%;bottom:2%;animation-delay:-1.8s;font-size:15px}
+.mascot-sparkles i:nth-child(5){left:44%;top:-8%;animation-delay:-.9s;font-size:13px}
+@keyframes sparkTw{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1.15) rotate(40deg);opacity:1}}
+.mascot-wrap.react-good img#mascot{animation:mascotCheer .9s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes mascotCheer{0%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-26px) rotate(-8deg) scale(1.08)}50%{transform:translateY(-6px) rotate(8deg) scale(1.04)}70%{transform:translateY(-14px) rotate(-3deg) scale(1.06)}100%{transform:translateY(0) rotate(0) scale(1)}}
+.mascot-wrap.react-good .mascot-ring{animation:ringBurst .9s ease-out}
+@keyframes ringBurst{0%{transform:scale(1);opacity:1;box-shadow:0 0 0 0 var(--st-glow)}100%{transform:scale(1.45);opacity:0;box-shadow:0 0 40px 20px var(--st-glow)}}
+.mascot-wrap.react-bad img#mascot{animation:mascotWobble .8s ease-in-out}
+@keyframes mascotWobble{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg) translateX(-4px)}45%{transform:rotate(6deg) translateX(4px)}70%{transform:rotate(-3deg)}}
+.mascot-wrap.streak img#mascot{box-shadow:0 0 0 4px #ffd24a,0 0 30px 8px rgba(255,190,40,.75)}
+.mascot-wrap.streak .mascot-aura{background:conic-gradient(from 0deg,#ffd24a,#ff5fa2,#8a5cff,#3fd6c0,#ffd24a);opacity:1;animation:spinRays 2.2s linear infinite, auraPulse 1s ease-in-out infinite}
+@keyframes auraPulse{0%,100%{filter:blur(10px)}50%{filter:blur(18px)}}
+.mascot-wrap.dance img#mascot{animation:mascotDance 1.2s ease-in-out infinite}
+@keyframes mascotDance{0%,100%{transform:translateY(0) rotate(-6deg) scale(1)}25%{transform:translateY(-18px) rotate(6deg) scale(1.06)}50%{transform:translateY(0) rotate(-6deg) scale(1)}75%{transform:translateY(-12px) rotate(8deg) scale(1.04)}}
+.mascot-wrap.swap img#mascot{animation:mascotSwap .8s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes mascotSwap{0%{transform:scale(.4) rotate(-20deg);opacity:0;filter:brightness(3)}60%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.level-pill{background:linear-gradient(120deg,var(--st-c),var(--st-b));transition:background .6s}
+.bubble{transition:background .3s}
+.batch-hero img,.results-head img{border-radius:24px;box-shadow:0 0 0 4px #fff,0 0 26px var(--st-glow);animation:coverFloat 4.5s ease-in-out infinite}
+
+/* progress shimmer */
+#progress{position:relative;overflow:hidden;box-shadow:inset 0 1px 3px rgba(59,36,99,.15)}
+#progressFill{position:relative;background:linear-gradient(90deg,var(--st-b),var(--st-a),var(--st-c));background-size:200% 100%;animation:barShift 3s linear infinite;transition:width .5s cubic-bezier(.2,.9,.3,1.2)}
+#progressFill::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);background-size:200% 100%;animation:barShine 1.8s linear infinite}
+#progressFill::before{content:"";position:absolute;right:-2px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px var(--st-c),0 0 18px 6px var(--st-glow)}
+@keyframes barShift{to{background-position:-200% 0}}
+@keyframes barShine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+#starCount.bump{animation:chipBump .5s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes chipBump{0%{transform:scale(1)}40%{transform:scale(1.3) rotate(-6deg)}100%{transform:scale(1)}}
+#levelChip{background:linear-gradient(120deg,var(--st-c),var(--st-b));color:#3b2463}
+
+/* card transitions + buttons */
+#card.enter{animation:cardEnter .5s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes cardEnter{0%{opacity:0;transform:translateX(46px) scale(.96)}100%{opacity:1;transform:translateX(0) scale(1)}}
+.choice,.numpad button,.blank,.primary,.secondary,.batch-btn{transition:transform .15s cubic-bezier(.2,.9,.3,1.4),box-shadow .15s,background .15s}
+@media (hover:hover){
+  .choice:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 6px 16px var(--st-glow)}
+  .numpad button:hover{transform:translateY(-3px);box-shadow:0 6px 0 #eadfff,0 8px 16px var(--st-glow)}
+  .primary:hover,.secondary:hover{transform:translateY(-2px) scale(1.02)}
+  .batch-btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #e5d8ff,0 16px 26px var(--st-glow)}
+}
+.choice:active,.numpad button:active{transform:scale(.93)}
+.choice.picked{box-shadow:0 0 0 3px var(--st-a),0 0 18px var(--st-glow)}
+.primary{background:linear-gradient(120deg,var(--st-b),var(--st-a))}
+.speak-btn{transition:transform .15s}
+.speak-btn:hover{filter:brightness(1.06)}
+
+/* kinetic feedback */
+#kineticLayer{position:fixed;inset:0;pointer-events:none;z-index:85;overflow:hidden}
+.kfloat{position:absolute;font-weight:800;font-size:30px;color:#fff;text-shadow:0 3px 0 #d23f83,0 0 14px #ffd24a;animation:kUp 1.3s cubic-bezier(.2,.8,.3,1) forwards;white-space:nowrap}
+.kfloat.star{color:#ffe066;text-shadow:0 3px 0 #c98a00,0 0 16px #fff}
+@keyframes kUp{0%{opacity:0;transform:translate(-50%,10px) scale(.4)}20%{opacity:1;transform:translate(-50%,-10px) scale(1.25)}40%{transform:translate(-50%,-26px) scale(1)}100%{opacity:0;transform:translate(-50%,-110px) scale(.9)}}
+.combo-banner{position:absolute;left:50%;top:64px;transform:translate(-50%,-50%);font-weight:900;font-size:clamp(30px,6vw,58px);padding:10px 28px;border-radius:999px;color:#fff;white-space:nowrap;background:linear-gradient(120deg,#ff7a18,#ff2f92,#8a5cff);box-shadow:0 0 0 4px rgba(255,255,255,.8),0 10px 40px rgba(255,80,160,.55);animation:comboPop 1.8s cubic-bezier(.2,.9,.3,1.3) forwards;letter-spacing:1px}
+.combo-banner.c5{background:linear-gradient(120deg,#2f7bff,#8a5cff,#e94fd8)}
+.combo-banner.c10{background:linear-gradient(90deg,#ff5fa2,#ffd23f,#21c08b,#2fa8ff,#8a5cff,#ff5fa2);background-size:300% 100%;animation:comboPop 2.2s cubic-bezier(.2,.9,.3,1.3) forwards, barShift 1.2s linear infinite}
+.combo-banner.encore{background:linear-gradient(90deg,#ffd23f,#ff5fa2,#8a5cff,#3fd6c0,#ffd23f);background-size:300% 100%;animation:comboPop 2.6s cubic-bezier(.2,.9,.3,1.3) forwards, barShift 1.2s linear infinite}
+@keyframes comboPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-12deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(4deg)}32%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}75%{opacity:1;transform:translate(-50%,-70%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-120%) scale(.85)}}
+
+/* cinematic transformation */
+#levelFlash{background:radial-gradient(circle at 50% 45%,rgba(70,20,130,.82),rgba(12,4,34,.94));overflow:hidden;perspective:900px}
+.tf-rays{position:absolute;left:50%;top:46%;width:200vmax;height:200vmax;margin:-100vmax 0 0 -100vmax;background:repeating-conic-gradient(from 0deg,var(--tf-a,#a879ff) 0deg 7deg,transparent 7deg 20deg);opacity:.38;animation:spinRays 9s linear infinite;mix-blend-mode:screen;pointer-events:none}
+.tf-rays.r2{background:repeating-conic-gradient(from 10deg,var(--tf-b,#ffd24a) 0deg 3deg,transparent 3deg 24deg);opacity:.3;animation-direction:reverse;animation-duration:13s}
+.tf-shock{position:absolute;left:50%;top:46%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:6px solid var(--tf-b,#ffd24a);box-shadow:0 0 30px var(--tf-a,#a879ff), inset 0 0 30px var(--tf-a,#a879ff);opacity:0;pointer-events:none}
+#levelFlash.play .tf-shock{animation:shock 1.6s ease-out .55s forwards}
+#levelFlash.play .tf-shock.s2{animation-delay:.85s;border-color:var(--tf-a,#a879ff)}
+#levelFlash.play .tf-shock.s3{animation-delay:1.15s}
+@keyframes shock{0%{opacity:.95;transform:scale(.2)}100%{opacity:0;transform:scale(34)}}
+#levelFlash .panel{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(248,240,255,.97));border-radius:32px;padding:22px 22px 20px;max-width:440px;width:100%;box-shadow:0 0 0 4px var(--tf-b,#ffd24a),0 0 60px var(--tf-a,#a879ff),0 24px 60px rgba(0,0,0,.45);overflow:hidden}
+#levelFlash.play .panel{animation:panelIn .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes panelIn{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.tf-stage{position:relative;width:230px;height:230px;margin:6px auto 4px}
+.tf-stage img{position:absolute;inset:0;width:100%!important;height:100%;object-fit:cover;border-radius:50%;border:6px solid #fff;margin:0!important;box-shadow:0 0 0 4px var(--tf-a,#a879ff),0 0 40px var(--tf-b,#ffd24a)}
+#flashPrev{opacity:0;filter:brightness(0) saturate(0)}
+#levelFlash.play #flashPrev{animation:prevFlash 1.05s ease-in forwards}
+@keyframes prevFlash{0%{opacity:0;transform:scale(.8)}25%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(1.04);filter:brightness(.2) saturate(0)}100%{opacity:0;transform:scale(1.25);filter:brightness(6)}}
+#flashArt{opacity:0}
+#levelFlash.play #flashArt{animation:newBurst 1s cubic-bezier(.2,.9,.25,1.45) .95s forwards}
+@keyframes newBurst{0%{opacity:0;transform:scale(.15) rotate(-25deg);filter:brightness(4)}55%{opacity:1;transform:scale(1.18) rotate(6deg);filter:brightness(1.6)}78%{transform:scale(.94) rotate(-3deg);filter:brightness(1)}100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(1)}}
+.tf-flash{position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#fff6c8 45%,transparent 70%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+#levelFlash.play .tf-flash{animation:whiteFlash .7s ease-out .75s forwards}
+@keyframes whiteFlash{0%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.8)}}
+.tf-shimmer{position:absolute;inset:6px;border-radius:50%;overflow:hidden;pointer-events:none}
+.tf-shimmer::after{content:"";position:absolute;top:-20%;left:-80%;width:60%;height:140%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.0) 20%,rgba(255,255,255,.9) 50%,rgba(180,240,255,.6) 60%,transparent 80%);transform:skewX(-18deg);opacity:0}
+#levelFlash.play .tf-shimmer::after{animation:holoSweep 1.1s ease-in-out 1.6s forwards}
+@keyframes holoSweep{0%{left:-80%;opacity:0}15%{opacity:1}100%{left:140%;opacity:0}}
+.tf-orbit{position:absolute;inset:-18px;pointer-events:none;animation:spinRays 5s linear infinite}
+.tf-orbit i{position:absolute;font-style:normal;font-size:22px;color:#fff;text-shadow:0 0 10px var(--tf-b,#ffd24a),0 0 18px var(--tf-a,#a879ff);opacity:0}
+.tf-orbit i:nth-child(1){left:50%;top:-4%;margin-left:-11px}
+.tf-orbit i:nth-child(2){right:-2%;top:50%;margin-top:-11px}
+.tf-orbit i:nth-child(3){left:50%;bottom:-4%;margin-left:-11px}
+.tf-orbit i:nth-child(4){left:-2%;top:50%;margin-top:-11px}
+.tf-orbit i:nth-child(5){right:10%;top:8%}
+.tf-orbit i:nth-child(6){left:10%;bottom:8%}
+#levelFlash.play .tf-orbit i{animation:orbitIn .6s ease-out 1.3s forwards, sparkTw 1.6s ease-in-out 1.9s infinite}
+@keyframes orbitIn{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.tf-badge{display:inline-block;font-size:clamp(30px,7vw,44px);font-weight:900;letter-spacing:2px;padding:4px 22px;border-radius:999px;color:#fff;background:linear-gradient(120deg,var(--tf-a,#a879ff),var(--tf-b,#ffd24a),var(--tf-a,#a879ff));background-size:200% 100%;text-shadow:0 3px 0 rgba(59,36,99,.35);box-shadow:0 5px 0 rgba(59,36,99,.25),0 0 24px var(--tf-a,#a879ff);opacity:0}
+#levelFlash.play .tf-badge{animation:badgeSlam .7s cubic-bezier(.2,.9,.3,1.5) 1.35s forwards, barShift 2s linear 2s infinite}
+@keyframes badgeSlam{0%{opacity:0;transform:scale(3) rotate(-10deg)}60%{opacity:1;transform:scale(.9) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+#levelFlash h3{margin:10px 0 0;font-size:26px;color:#3b2463;opacity:0}
+#levelFlash p{margin:6px 0 0;font-weight:600;color:var(--muted);opacity:0}
+#levelFlash.play h3{animation:riseIn .5s ease-out 1.7s forwards}
+#levelFlash.play p{animation:riseIn .5s ease-out 1.9s forwards}
+#levelFlash.play #flashOk{animation:btnBounce .7s cubic-bezier(.2,.9,.3,1.5) 2.1s forwards}
+#flashOk{opacity:0;background:linear-gradient(120deg,var(--tf-a,#a879ff),var(--tf-b,#ff7cc0));font-size:20px;padding:12px 26px}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes btnBounce{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+#levelFlash[data-tf="0"]{--tf-a:#a879ff;--tf-b:#ff7cc0}
+#levelFlash[data-tf="1"]{--tf-a:#2f7bff;--tf-b:#3fe0ff}
+#levelFlash[data-tf="2"]{--tf-a:#f5b400;--tf-b:#fff1a8}
+#levelFlash[data-tf="3"]{--tf-a:#d63bff;--tf-b:#ff5fd2}
+#levelFlash[data-tf="4"]{--tf-a:#ff8fb8;--tf-b:#ffd6a5}
+#levelFlash[data-tf="5"]{--tf-a:#ff5fa2;--tf-b:#3fd6c0}
+#levelFlash[data-tf="5"] .tf-rays{background:repeating-conic-gradient(from 0deg,#ff5fa2 0 6deg,#ffd23f 6deg 12deg,#3fd6c0 12deg 18deg,#8a5cff 18deg 24deg,transparent 24deg 36deg)}
+
+@media (max-width:640px){
+  .mascot-wrap{width:150px;height:150px}
+  .stage img#mascot{width:138px;height:138px}
+  .tf-stage{width:190px;height:190px}
+  .beam{width:40vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .beam,.orb,.stagefloor,.mascot-aura,.mascot-ring,.mascot-sparkles i,.cover-rays,.cover-card img,.tf-rays,.tf-orbit{animation-duration:0.001s!important;animation-iteration-count:1!important}
+  .stage img#mascot{animation:none}
+}
 </style>
 </head>
-<body>
+<body data-stage="0">
+<div id="stageBg" aria-hidden="true"><div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><span class="orb o1" style="left:8%;width:70px;height:70px;animation-duration:16s"></span><span class="orb o2" style="left:24%;width:40px;height:40px;animation-duration:13s;animation-delay:-5s"></span><span class="orb o3" style="left:46%;width:90px;height:90px;animation-duration:20s;animation-delay:-9s"></span><span class="orb o4" style="left:64%;width:46px;height:46px;animation-duration:14s;animation-delay:-3s"></span><span class="orb o5" style="left:80%;width:64px;height:64px;animation-duration:18s;animation-delay:-11s"></span><span class="orb o6" style="left:92%;width:34px;height:34px;animation-duration:12s;animation-delay:-7s"></span><div class="stagefloor"></div></div>
+<div id="kineticLayer" aria-hidden="true"></div>
 <div id="coverView">
+  <div class="cover-rays" aria-hidden="true"></div>
   <button type="button" class="sound-toggle cover-sound" aria-label="Sound on/off">🔊</button>
   <div class="cover-card">
-    <img id="coverArt" src="family-cover.png" alt="Rumi">
+    <img id="coverArt" src="chars/rumi-cover.png" alt="Rumi">
     <h1>Avery, You Can Do It!</h1>
     <p>P.1 第一學期數學 · KPop Demon Hunters 升 Level<br><span class="zh">以 Rumi 為主 · 分課 / 全部 / 模擬考試</span></p>
     <button class="go" id="startBtn" type="button">開始 Start ★</button>
@@ -165,7 +340,12 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
     </div>
     <div class="quiz-layout">
       <div class="stage">
-        <img id="mascot" src="chars/rumi-hide.png" alt="Rumi">
+        <div class="mascot-wrap" id="mascotWrap">
+          <div class="mascot-aura" aria-hidden="true"></div>
+          <div class="mascot-ring" aria-hidden="true"></div>
+          <img id="mascot" src="chars/rumi-hide.png" alt="Rumi">
+          <div class="mascot-sparkles" aria-hidden="true"><i>✦</i><i>✧</i><i>★</i><i>✦</i><i>✧</i></div>
+        </div>
         <div>
           <div class="level-pill" id="levelPill">Level 1 · Idol</div>
           <div class="bubble" id="coach">加油 Avery！一題一題嚟 ♥</div>
@@ -200,12 +380,24 @@ button{font-family:inherit;color:inherit;cursor:pointer;touch-action:manipulatio
   </div>
 </div>
 
-<div id="levelFlash" class="hidden">
+<div id="levelFlash" class="hidden" data-tf="1">
+  <div class="tf-rays" aria-hidden="true"></div>
+  <div class="tf-rays r2" aria-hidden="true"></div>
+  <div class="tf-shock" aria-hidden="true"></div>
+  <div class="tf-shock s2" aria-hidden="true"></div>
+  <div class="tf-shock s3" aria-hidden="true"></div>
   <div class="panel">
-    <img id="flashArt" src="chars/rumi-hunt.png" alt="">
+    <div class="tf-badge" id="flashBadge">LEVEL UP!</div>
+    <div class="tf-stage">
+      <img id="flashPrev" src="chars/rumi-hide.png" alt="" aria-hidden="true">
+      <img id="flashArt" src="chars/rumi-hunt.png" alt="">
+      <div class="tf-shimmer" aria-hidden="true"></div>
+      <div class="tf-flash" aria-hidden="true"></div>
+      <div class="tf-orbit" aria-hidden="true"><i>✦</i><i>★</i><i>✧</i><i>♪</i><i>✦</i><i>★</i></div>
+    </div>
     <h3 id="flashTitle">Level Up!</h3>
     <p id="flashBody">Story continues…</p>
-    <button class="primary" type="button" id="flashOk" style="margin-top:12px">繼續 Continue</button>
+    <button class="primary" type="button" id="flashOk" style="margin-top:14px">繼續挑戰！ Continue</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -509,7 +701,7 @@ function burstAt(cx, cy, n, power){
     var kind=Math.random();
     fxParts.push({ x:cx, y:cy, vx:Math.cos(ang)*sp, vy:Math.sin(ang)*sp - power*0.35, g:0.22+Math.random()*0.1, life:1, decay:0.008+Math.random()*0.008,
       size:6+Math.random()*9, rot:Math.random()*6, vr:-0.25+Math.random()*0.5, c:FX_COLORS[i%FX_COLORS.length],
-      shape: kind<0.28 ? "star" : (kind<0.45 ? "circle" : (kind<0.55 ? "heart" : "rect")), drag:0.985 });
+      shape: kind<0.22 ? "star" : (kind<0.40 ? "spark4" : (kind<0.52 ? "note" : (kind<0.64 ? "circle" : (kind<0.72 ? "heart" : "rect")))), note: Math.random()<0.5?"♪":"♫", drag:0.985 });
   }
 }
 function firework(cx, cy, n){
@@ -526,6 +718,16 @@ function rainConfetti(n){
       size:7+Math.random()*8, rot:Math.random()*6, vr:-0.2+Math.random()*0.4, c:FX_COLORS[i%FX_COLORS.length], shape:Math.random()<0.4?"circle":"rect", drag:1 });
   }
 }
+function drawSpark4(ctx, r){
+  ctx.beginPath();
+  ctx.moveTo(0,-r); ctx.quadraticCurveTo(r*0.12,-r*0.12, r,0); ctx.quadraticCurveTo(r*0.12,r*0.12, 0,r);
+  ctx.quadraticCurveTo(-r*0.12,r*0.12, -r,0); ctx.quadraticCurveTo(-r*0.12,-r*0.12, 0,-r);
+  ctx.closePath(); ctx.fill();
+}
+function shockwave(cx, cy, color, maxR){
+  fxParts.push({ ring:true, x:cx, y:cy, r:8, maxR:maxR||Math.max(window.innerWidth, window.innerHeight)*0.55, vx:0, vy:0, g:0, life:1, decay:0.018, c:color||"#a879ff", drag:1, size:6 });
+  fxParts.push({ ring:true, x:cx, y:cy, r:4, maxR:(maxR||Math.max(window.innerWidth, window.innerHeight)*0.55)*0.8, vx:0, vy:0, g:0, life:0.85, decay:0.016, c:"#ffffff", drag:1, size:3 });
+}
 function drawStar(ctx, r){
   ctx.beginPath();
   for(var i=0;i<10;i++){ var rr=i%2? r*0.45 : r; var a=-Math.PI/2 + i*Math.PI/5; ctx.lineTo(Math.cos(a)*rr, Math.sin(a)*rr); }
@@ -540,12 +742,23 @@ function fxTick(now){
     var p=fxParts[i];
     p.vx*=Math.pow(p.drag,dt); p.vy=p.vy*Math.pow(p.drag,dt)+p.g*dt;
     p.x+=p.vx*dt; p.y+=p.vy*dt; p.rot+=p.vr*dt; p.life-=p.decay*dt;
+    if(p.ring){
+      p.r += (p.maxR-p.r)*0.06*dt;
+      if(p.life<=0) continue;
+      alive.push(p);
+      fxCtx.save(); fxCtx.globalAlpha=Math.max(0,p.life)*0.9; fxCtx.strokeStyle=p.c; fxCtx.lineWidth=Math.max(1,p.size*p.life);
+      fxCtx.shadowColor=p.c; fxCtx.shadowBlur=16;
+      fxCtx.beginPath(); fxCtx.arc(p.x,p.y,Math.max(0.5,p.r),0,Math.PI*2); fxCtx.stroke(); fxCtx.restore();
+      continue;
+    }
     if(p.life<=0 || p.y>H+40) continue;
     alive.push(p);
     fxCtx.save(); fxCtx.globalAlpha=Math.max(0, Math.min(1, p.life*1.6)); fxCtx.translate(p.x,p.y); fxCtx.rotate(p.rot); fxCtx.fillStyle=p.c;
     if(p.spark){ fxCtx.shadowColor=p.c; fxCtx.shadowBlur=8; }
     if(p.shape==="star") drawStar(fxCtx, p.size*0.8);
-    else if(p.shape==="circle"){ fxCtx.beginPath(); fxCtx.arc(0,0,p.size*0.5,0,Math.PI*2); fxCtx.fill(); }
+    else if(p.shape==="spark4"){ fxCtx.shadowColor=p.c; fxCtx.shadowBlur=10; drawSpark4(fxCtx, p.size*0.95); }
+    else if(p.shape==="note"){ fxCtx.font="bold "+Math.round(p.size*2.1)+"px Fredoka, sans-serif"; fxCtx.textAlign="center"; fxCtx.textBaseline="middle"; fxCtx.shadowColor=p.c; fxCtx.shadowBlur=8; fxCtx.fillText(p.note||"♪", 0, 0); }
+    else if(p.shape==="circle"){ fxCtx.beginPath(); fxCtx.arc(0,0,Math.max(0.5,p.size*0.5),0,Math.PI*2); fxCtx.fill(); }
     else if(p.shape==="heart"){ var s=p.size/16; fxCtx.beginPath(); fxCtx.moveTo(0,6*s); fxCtx.bezierCurveTo(-10*s,-2*s,-5*s,-10*s,0,-4*s); fxCtx.bezierCurveTo(5*s,-10*s,10*s,-2*s,0,6*s); fxCtx.fill(); }
     else fxCtx.fillRect(-p.size/2, -p.size/3, p.size, p.size*0.66);
     fxCtx.restore();
@@ -560,6 +773,7 @@ function confettiCorrect(){
   var cx=r? r.left+r.width/2 : window.innerWidth/2;
   var cy=r? Math.max(120, Math.min(window.innerHeight-120, r.top+Math.min(r.height, window.innerHeight)*0.35)) : window.innerHeight/2;
   burstAt(cx, cy, 70, 13);
+  shockwave(cx, cy, stageFxColor(), Math.min(window.innerWidth, window.innerHeight)*0.6);
   firework(window.innerWidth*0.2, window.innerHeight*0.3, 26);
   firework(window.innerWidth*0.8, window.innerHeight*0.28, 26);
   fxStart();
@@ -570,6 +784,8 @@ function confettiBig(kind){
   var W=window.innerWidth, H=window.innerHeight;
   rainConfetti(kind==="finish"?220:150);
   burstAt(W/2, H*0.45, 90, 16);
+  shockwave(W/2, H*0.45, stageFxColor());
+  setTimeout(function(){ shockwave(W/2, H*0.45, "#ffd24a"); fxStart(); }, 300);
   var spots=[[0.2,0.25],[0.5,0.18],[0.8,0.28],[0.35,0.4],[0.68,0.42]];
   spots.forEach(function(s,i){ setTimeout(function(){ firework(W*s[0], H*s[1], 40); fxStart(); }, i*260); });
   fxStart();
@@ -592,10 +808,10 @@ var lastPraise="";
 /* ---------- levels ---------- */
 function thresholdsFor(N, isStory){
   /* Story modes (全部 / 模擬考試): spread 6 stages across the run.
-     全部 N=299 → every 50 correct (0,50,100,150,200,250+)
+     全部 N=299 → every 20 correct (0,20,40,60,80,100); Lv6 at 100, then Encore every 20
      模擬考試 N≈36 → every 6 correct */
   if(isStory){
-    if(N >= 100) return [0,50,100,150,200,250];
+    if(N >= 100) return [0,20,40,60,80,100];
     var step = Math.max(1, Math.floor(N/6));
     return [0, step, step*2, step*3, step*4, step*5];
   }
@@ -614,6 +830,9 @@ function stageIndexFromCorrect(count, N, isStory){
   /* map 0,1,2 → stages 0,2,5 (hide / golden / victory) */
   return [0,2,5][Math.min(idx,2)];
 }
+var lastEncoreAt=0;
+function stageFxColor(){ return ["#a879ff","#3fa9ff","#ffc928","#d63bff","#ff8fb8","#ff5fa2"][evoStage] || "#a879ff"; }
+function setBodyStage(){ try{ document.body.setAttribute("data-stage", String(evoStage)); }catch(e){} }
 function applyStage(opts){
   opts=opts||{};
   var isStory = (modeTag==="all"||modeTag==="mock");
@@ -624,20 +843,77 @@ function applyStage(opts){
   $("mascot").src = st.src;
   $("levelChip").textContent = "Lv"+st.lv;
   $("levelPill").textContent = "Level "+st.lv+" · "+st.en+" · "+st.zh;
+  setBodyStage();
   if(opts.animate && next>prev){
-    showLevelFlash(st);
+    showTransform(prev, next);
     playSfx("fanfare");
     confettiBig("levelup");
     leveledThisAnswer=true;
+    mascotReact("swap");
+  } else if(opts.animate && modeTag==="all" && next===5 && prev===5 && correctCount>=120 && correctCount%20===0 && correctCount!==lastEncoreAt){
+    lastEncoreAt=correctCount;
+    encoreBurst(correctCount);
   }
 }
-function showLevelFlash(st){
+function encoreBurst(n){
+  showToast("🎤 ENCORE! 已答啱 "+n+" 題 · Rumi 為你跳舞！");
+  playSfx("fanfare");
+  confettiBig("encore");
+  mascotReact("dance");
+  showCombo("🎤 ENCORE! ★ "+n, "encore");
+  var W=window.innerWidth, H=window.innerHeight;
+  [[0.15,0.3],[0.85,0.3],[0.5,0.2],[0.3,0.5],[0.7,0.5]].forEach(function(p,i){ setTimeout(function(){ firework(W*p[0],H*p[1],46); shockwave(W*p[0],H*p[1],["#ffd23f","#ff5fa2","#3fd6c0"][i%3], 260); fxStart(); }, 300+i*220); });
+}
+function showTransform(fromIdx, toIdx, opts){
+  opts=opts||{};
+  fromIdx=Math.max(0, Math.min(5, fromIdx|0)); toIdx=Math.max(0, Math.min(5, toIdx|0));
+  var st=STAGES[toIdx], from=STAGES[fromIdx];
+  var lf=$("levelFlash");
+  lf.setAttribute("data-tf", String(toIdx));
+  $("flashPrev").src = from.src;
   $("flashArt").src = st.src;
+  $("flashBadge").textContent = opts.encore ? "ENCORE!" : "LEVEL UP!";
   $("flashTitle").textContent = "Level "+st.lv+" · "+st.en;
   $("flashBody").textContent = st.zh+" — "+st.plot;
-  $("levelFlash").classList.remove("hidden");
+  lf.classList.remove("hidden");
+  lf.classList.remove("play"); void lf.offsetWidth; lf.classList.add("play");
+  try{ $("flashOk").focus({preventScroll:true}); }catch(e){}
 }
-$("flashOk").onclick=function(){ $("levelFlash").classList.add("hidden"); };
+function showLevelFlash(st){ showTransform(Math.max(0, st.lv-2), st.lv-1); }
+$("flashOk").onclick=function(){ var lf=$("levelFlash"); lf.classList.add("hidden"); lf.classList.remove("play"); mascotReact("swap"); };
+
+/* ---------- mascot reactions + kinetic feedback ---------- */
+var mascotTimers={};
+function mascotReact(kind){
+  var w=$("mascotWrap"); if(!w) return;
+  var cls = kind==="good" ? "react-good" : kind==="bad" ? "react-bad" : kind==="dance" ? "dance" : "swap";
+  ["react-good","react-bad","dance","swap"].forEach(function(c){ if(c!=="dance" || kind!=="dance") w.classList.remove(c); });
+  void w.offsetWidth;
+  w.classList.add(cls);
+  clearTimeout(mascotTimers[cls]);
+  mascotTimers[cls]=setTimeout(function(){ w.classList.remove(cls); }, kind==="dance" ? 3800 : 1000);
+}
+function setStreakAura(){ var w=$("mascotWrap"); if(w) w.classList.toggle("streak", streak>=3); }
+function kineticFloat(text, x, y, cls){
+  var L=$("kineticLayer"); if(!L) return;
+  var el=document.createElement("div"); el.className="kfloat "+(cls||""); el.textContent=text;
+  el.style.left=Math.round(x)+"px"; el.style.top=Math.round(y)+"px";
+  L.appendChild(el); setTimeout(function(){ el.remove(); }, 1400);
+}
+function showCombo(text, cls){
+  var L=$("kineticLayer"); if(!L) return;
+  L.querySelectorAll(".combo-banner").forEach(function(e){ e.remove(); });
+  var el=document.createElement("div"); el.className="combo-banner "+(cls||""); el.textContent=text;
+  L.appendChild(el); setTimeout(function(){ el.remove(); }, cls==="encore" ? 2700 : 2300);
+}
+function celebrateAnswerMotion(){
+  var sc=$("starCount"); if(sc){ var r=sc.getBoundingClientRect(); kineticFloat("+1 ★", r.left+r.width/2, r.bottom+8, "star"); sc.classList.remove("bump"); void sc.offsetWidth; sc.classList.add("bump"); }
+  if(streak>=10 && streak%5===0) showCombo("🌟 "+streak+" 連對！", "c10");
+  else if(streak===10) showCombo("🌟 10 連對！", "c10");
+  else if(streak===5) showCombo("⚡ 5 連對！", "c5");
+  else if(streak===3) showCombo("🔥 3 連對！", "c3");
+  else if(streak>10 && streak%5!==0) { /* quiet */ }
+}
 
 function coachLine(kind){
   var st=STAGES[evoStage];
@@ -731,7 +1007,8 @@ function startRound(spec){
   var seen={}, uniq=[];
   deck.forEach(function(it){ if(!seen[it.id]){ seen[it.id]=1; uniq.push(it);} });
   deck=uniq;
-  currentIndex=0; results=[]; stars=0; streak=0; correctCount=0; evoStage=0;
+  currentIndex=0; results=[]; stars=0; streak=0; correctCount=0; evoStage=0; lastEncoreAt=0;
+  var mw=$("mascotWrap"); if(mw) mw.classList.remove("streak","dance");
   showView("quizView");
   applyStage({animate:false});
   $("coach").textContent=coachLine("hi");
@@ -1059,6 +1336,9 @@ function submit(){
   applyStage({animate:r.ok});
   if(r.ok) rewardCorrect(leveledThisAnswer);
   showJudged(item, r.ok, r.per);
+  setStreakAura();
+  if(r.ok){ if(!leveledThisAnswer) mascotReact("good"); celebrateAnswerMotion(); }
+  else mascotReact("bad");
 }
 function answerGiven(item){
   if(item.check.mode==="parent") return cur.parent ? "parent:OK" : "parent:X";
@@ -1104,6 +1384,7 @@ function overrideMark(makeRight){
   if(!makeRight && prev){ row.correct=false; if(row.rewarded){ stars=Math.max(0,stars-1); correctCount=Math.max(0,correctCount-1); row.rewarded=false; } streak=0; }
   applyStage({animate:false});
   showJudged(row.item, row.correct, null);
+  setStreakAura();
 }
 
 function nextQ(){
@@ -1114,6 +1395,7 @@ function nextQ(){
     $("coach").textContent=coachLine("hi");
     $("coach").className="bubble";
     renderCard();
+    var c=$("card"); c.classList.remove("enter"); void c.offsetWidth; c.classList.add("enter");
   }
 }
 
@@ -1183,6 +1465,8 @@ window.__AVERY_PREVIEW__ = {
   STAGES:STAGES, MOCK_SIZE:MOCK_SIZE, META:META, ITEMS:ITEMS, byId:byId,
   startRound:startRound, jumpToIndex:jumpToIndex, showQuestionById:showQuestionById, thresholdsFor:thresholdsFor, stageIndexFromCorrect:stageIndexFromCorrect,
   buildMockDeck:buildMockDeck, getState:function(){ return {deck:deck, currentIndex:currentIndex, results:results, correctCount:correctCount, evoStage:evoStage, modeTag:modeTag, stars:stars}; },
+  previewTransform:function(fromStage, toStage){ showTransform(fromStage, toStage); return true; },
+  encoreBurst:encoreBurst, mascotReact:mascotReact,
   submit:submit, nextQ:nextQ, forceCorrectCount:function(n){ correctCount=n; applyStage({animate:false}); }
 };
 })();
